@@ -292,13 +292,21 @@ function baseAt(r, pos) { return BASE[TIME][street(r, pos).k] - (TIME === 'night
 function feel(kind) { const v = MOODD[TIME][kind]; if (v) mood = clamp(mood + v); }
 function drift(r, dd) { if (dd > 0) mood += (baseAt(r, d) - mood) * Math.min(1, dd * .004); }
 function moodRun(r, upto) {   // the same rules, run over a whole route: share of the way she was at ease
-  const T = upto === undefined ? r.T : upto; let m = setOut(r), ease = 0, i = 0;
+  const T = upto === undefined ? r.T : upto, sm = []; let m = setOut(r), ease = 0, i = 0;
   for (let s = 0; s < T; s += 10) {
     while (i < r.ev.length && r.ev[i].d <= s) { const v = MOODD[TIME][r.ev[i].kind]; if (v) m = clamp(m + v); i++; }
-    const h = Math.min(10, T - s); if (m >= EASE) ease += h;
+    const h = Math.min(10, T - s); if (m >= EASE) ease += h; sm.push(m);
     m += (baseAt(r, s) - m) * Math.min(1, h * .004);
   }
-  return { pct: Math.round(100 * ease / (T || 1)), m };
+  return { pct: Math.round(100 * ease / (T || 1)), m, s: sm };
+}
+function strips(rows) {   // how she felt along the way, from start to home: one coloured band per walk
+  const st = v => v >= EASE ? 0 : v >= .38 ? 1 : 2, COL = ['#7ddc8a', '#ffc45e', '#ff7a6b'];
+  const band = sm => { let out = '', i = 0; while (i < sm.length) { const k = st(sm[i]); let j = i; while (j < sm.length && st(sm[j]) === k) j++;
+    out += `<rect x="${i}" width="${j - i}" height="1" fill="${COL[k]}"/>`; i = j; } return `<svg viewBox="0 0 ${sm.length} 1" preserveAspectRatio="none">${out}</svg>`; };
+  return '<div class="w-felt" aria-hidden="true"><p class="w-felt-h">How she felt, from start to home</p>' +
+    rows.map(([label, sm]) => `<div class="w-band">${label ? `<span>${label}</span>` : ''}${band(sm)}</div>`).join('') +
+    '<p class="w-felt-k"><i class="e"></i>at ease <i class="a"></i>alert <i class="u"></i>uneasy</p></div>';
 }
 function showMood() {
   if (!R) { moodEl.hidden = true; return; }
@@ -391,7 +399,7 @@ function result() {
   let html = `<p class="w-q"><b>Home! ${km(c.total)}, ${mins(c.total)} min.</b> `;
   if (c.extra) html += `With ${plural(c.extra.length, 'new streetlight', 'new streetlights')}, she felt at ease for <b>${run.pct}%</b> of the way, up from ${c.before}%. Testing streets before they are built: that is what I want to do next.</p>`;
   else html += `She felt at ease for <b>${run.pct}%</b> of the way.` + (R.same ? '' : chosen === 'main' ? ` The main roads took ${diff} more.` : ` The shortcut saved ${diff}.`) + '</p>';
-  html += tally(c);
+  html += strips(c.extra ? [['Before', c.beforeS], ['With lights', run.s]] : [['', run.s]]) + tally(c);
   html += (night ? '<p class="w-q">In my research, after dark it is mostly the light and who else is around that make a street feel safe. <a href="research.html#startup">Netrica.AI</a> builds routes on this.</p>'
     : '<p class="w-q">In my research, by day the street and its traffic count for more; after dark, the light and who else is around.</p>') +
     '<p class="w-more">' + (night && c.ev.some(e => e.kind === 'dark') && !c.extra ? '<button type="button" class="w-btn w-light" data-x="light">Light up her way</button>' : '') +
@@ -401,7 +409,7 @@ function result() {
 }
 function lightUp() {   // new streetlights every 60 m along each dark stretch of her way, then the same walk again
   const r = R[chosen], add = []; let prev = 0;
-  r.before = moodRun(r).pct;
+  { const b = moodRun(r); r.before = b.pct; r.beforeS = b.s; }
   r.lampsD.concat([r.T]).forEach(l => { if (l - prev > 70) for (let s = prev + 30; s < l - 15; s += 30) add.push(s); prev = l; });
   r.extra = add;
   r.newPts = add.map(s => { const p = at(r, s / r.T), q = at(r, Math.min(1, (s + 2) / r.T)), dx = q.x - p.x, dy = q.y - p.y, L = Math.hypot(dx, dy) || 1;
@@ -467,7 +475,7 @@ function layer(colours, withGround) {
 }
 function fitScale(b) { return Math.min((cw - 32) / (b[2] - b[0] || 1), (ch - 32) / (b[3] - b[1] || 1)); }
 function fit(b) {   // room above the route for her and what she says
-  const pad = 36, top = b === full ? 60 : 132, s = Math.min(fitScale(full) * 6, Math.min((cw - 2 * pad) / (b[2] - b[0] || 1), (ch - pad - top) / (b[3] - b[1] || 1)));
+  const pad = 36, top = b === full ? 44 : 124, s = Math.min(fitScale(full) * 6, Math.min((cw - 2 * pad) / (b[2] - b[0] || 1), (ch - pad - top) / (b[3] - b[1] || 1)));
   return { s, ox: cw / 2 - s * (b[0] + b[2]) / 2, oy: top + (ch - pad - top) / 2 - s * (b[1] + b[3]) / 2 };
 }
 let target = null;
