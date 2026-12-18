@@ -409,3 +409,11 @@ body { overflow-x: clip; }
 .city .key a, .city .key button { pointer-events: auto; }
 .city .bhopal-time { margin-top: 6px !important; }
 .city .bhopal-time .textlink { margin-left: 2px; }
+.w-now { color: #c9c3b8; min-height: 2.6em; }
+.w-now b { color: #e9e5dc; }
+.w-go { margin: 0 0 .6em !important; }
+.w-hold { --go: 0%; width: 100%; min-height: 52px; padding: 10px 14px; border: 2px solid #ffc45e; border-radius: 26px; color: #ffe4ab; font: 700 1.05em/1.2 "Courier Prime", "Courier New", Courier, monospace; cursor: pointer;
+  background: linear-gradient(90deg, rgba(255, 196, 94, .32) var(--go), #161a23 var(--go));
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.w-hold:active { border-color: #ffe4ab; }
+.w-hold:focus-visible { outline: 3px solid #92bcf3; outline-offset: 2px; }
