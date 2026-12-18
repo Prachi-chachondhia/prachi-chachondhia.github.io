@@ -12,7 +12,7 @@
 <meta property="og:image" content="assets/img/street/market-night.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <!-- Raise v after changing the stylesheet or a script, so browsers fetch the new copy. -->
-<link rel="stylesheet" href="css/style.css?v=11">
+<link rel="stylesheet" href="css/style.css?v=12">
 <script>
   document.documentElement.className = 'js';
   /* The page keeps Bhopal time: night from sunset to sunrise in Bhopal (23.26 N, 77.41 E, IST),
@@ -32,11 +32,11 @@
     if (t === 'dark' || (t !== 'light' && window.BHOPAL().night)) document.documentElement.setAttribute('data-theme', 'dark');
   } catch (e) { if (window.BHOPAL().night) document.documentElement.setAttribute('data-theme', 'dark'); }
 </script>
-<script src="js/site.js?v=11" defer></script>
-<script src="js/street.js?v=11" defer></script>
-<script src="js/photos.js?v=11" defer></script>
-<script src="js/route.js?v=11" defer></script>
-<script src="js/walk.js?v=11" defer></script>
+<script src="js/site.js?v=12" defer></script>
+<script src="js/street.js?v=12" defer></script>
+<script src="js/photos.js?v=12" defer></script>
+<script src="js/route.js?v=12" defer></script>
+<script src="js/walk.js?v=12" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -65,7 +65,7 @@
       <p class="op-line">How do Bhopal&rsquo;s streets change after dark? <b>Walk her home.</b></p>
       <p class="bhopal-time"></p>
     </div>
-    <div class="walk" id="walkgame" data-src="js/walk-data.js?v=11" hidden>
+    <div class="walk" id="walkgame" data-src="js/walk-data.js?v=12" hidden>
       <div class="walk-map"><canvas aria-label="Map of central Bhopal at night"></canvas><span class="walk-clock" aria-hidden="true">10:00 pm</span></div>
       <div class="walk-panel" aria-live="polite"><p class="w-q">Loading Bhopal&rsquo;s streets&hellip;</p></div>
       <p class="walk-note">The two routes come from OpenStreetMap road types only. Main roads are usually better lit and busier after dark, but not always: this is a game, not safety advice. Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
@@ -74,21 +74,16 @@
   </section>
 
   <section class="intro">
-    <div>
-      <div class="who">
-        <img src="assets/img/avatar.jpg" alt="Prachi Chachondhia" width="320" height="320">
-        <div>
-          <h1>Prachi Chachondhia</h1>
-          <p class="role">PhD researcher, <a href="https://sites.google.com/iiserb.ac.in/geoai?usp=sharing">GeoAI4Cities Lab</a><br>Data Science and Engineering, IISER Bhopal<br>Co-founder and director, <a href="https://netrica.co.in/">Netrica.AI</a></p>
-        </div>
-      </div>
-      <p class="lead">I study how streets set the limits of who can move through a city, and at what hour. My PhD asks how women experience safety on Bhopal&rsquo;s streets by day and after dark, using street-level video, virtual reality, geospatial data and AI.</p>
+    <img class="me" src="assets/img/photo-square.jpg" width="600" height="600" alt="Prachi Chachondhia under bare winter branches, looking away from the camera">
+    <div class="intro-head">
+      <h1>Prachi Chachondhia</h1>
+      <p class="role">PhD researcher, <a href="https://sites.google.com/iiserb.ac.in/geoai?usp=sharing">GeoAI4Cities Lab</a><br>Data Science and Engineering, IISER Bhopal<br>Co-founder and director, <a href="https://netrica.co.in/">Netrica.AI</a></p>
     </div>
-    <div class="intro-side">
+    <div class="intro-body">
+      <p class="lead">I study how streets set the limits of who can move through a city, and at what hour. My PhD asks how women experience safety on Bhopal&rsquo;s streets by day and after dark, using street-level video, virtual reality, geospatial data and AI.</p>
       <p class="tags">WISE-KIRAN PhD Fellow (DST) &middot; MP Young Scientist Fellow</p>
       <p class="open"><b>Open to research internships</b> in urban planning and urban analytics labs.</p>
-      <p>Email: <a href="mailto:prachi23@iiserb.ac.in">prachi23@iiserb.ac.in</a></p>
-      <p class="links"><a href="https://drive.google.com/file/d/1UV635CsdXfXf1pB-7bGYML4MrY740puI/view?usp=drive_link">CV</a> &middot; <a href="https://scholar.google.com/citations?hl=en&amp;user=gugBurQAAAAJ">Google Scholar</a> &middot; <a href="https://www.researchgate.net/profile/Prachi-Chachondhia">ResearchGate</a> &middot; <a href="https://www.linkedin.com/in/prachi-chachondhia">LinkedIn</a> &middot; <a href="https://twitter.com/KKhwabida">X</a></p>
+      <p class="links">Email: <a href="mailto:prachi23@iiserb.ac.in">prachi23@iiserb.ac.in</a> &middot; <a href="https://drive.google.com/file/d/1UV635CsdXfXf1pB-7bGYML4MrY740puI/view?usp=drive_link">CV</a> &middot; <a href="https://scholar.google.com/citations?hl=en&amp;user=gugBurQAAAAJ">Google Scholar</a> &middot; <a href="https://www.researchgate.net/profile/Prachi-Chachondhia">ResearchGate</a> &middot; <a href="https://www.linkedin.com/in/prachi-chachondhia">LinkedIn</a> &middot; <a href="https://twitter.com/KKhwabida">X</a></p>
     </div>
   </section>
 
