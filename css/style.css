@@ -413,8 +413,10 @@ body { overflow-x: clip; }
 .rs:nth-child(4) { grid-area: 2 / 3; }
 .rs:nth-child(5) { grid-area: 2 / 2; margin-top: 32px; }
 .rs:nth-child(6) { grid-area: 2 / 1; margin-top: 4px; }
-.rs:nth-child(7) { grid-area: 3 / 1; margin-top: 30px; }
-.rs-next { grid-area: 3 / 2 / auto / span 2; }
+.rs:nth-child(7) { grid-area: 3 / 1; margin-top: 8px; }
+.rs:nth-child(8) { grid-area: 3 / 2; margin-top: 30px; }
+.rs:nth-child(9) { grid-area: 3 / 3; margin-top: 2px; }
+.rs-next { grid-area: 4 / 1 / auto / span 3; margin-top: 6px; }
 .rs-ic { display: block; height: 60px; color: var(--fg); }
 .rs-ic svg { display: block; width: 88px; height: 60px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
 .rs-ic .wash { stroke: none; }
@@ -427,11 +429,17 @@ body { overflow-x: clip; }
 .rs-where { margin: 0 0 4px; font-size: 1em; line-height: 1.3; }
 .rs-where a { color: inherit; }
 .rs-where .nw { white-space: nowrap; }
+/* where I was: a place pin for each city, with the year when it differs from the stop's */
+:root { --pin-bg: rgba(168, 96, 15, .1); }
+[data-theme="dark"] { --pin-bg: rgba(239, 180, 92, .13); }
+.rs-pins { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 2px 0 7px; padding: 0; list-style: none; }
+.rs-pin { display: inline-flex; align-items: center; gap: 6px; padding: 0 9px 0 7px; border-radius: 999px; background: var(--pin-bg); font: 700 max(10pt, .78em)/1.65 "Courier Prime", "Courier New", Courier, monospace; color: var(--fg); white-space: nowrap; }
+.rs-pin::before { content: ""; flex: none; width: 9px; height: 9px; margin-top: -2px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: radial-gradient(circle, var(--bg) 0 1.6px, var(--lamp) 2.1px); }
 .rs-txt { margin: 0; font-size: .92em; line-height: 1.5; color: var(--dim); }
 .rs-next .rs-ic { height: 96px; display: flex; justify-content: flex-end; }
 .rs-next .rs-ic svg.rs-scene { width: auto; height: 96px; margin-right: 6%; }
 .rs-next .rs-dot { margin-top: 8px; }
-.rs-next .rs-when, .rs-next .rs-where, .rs-next .rs-txt { max-width: 46%; }
+.rs-next .rs-when, .rs-next .rs-where, .rs-next .rs-txt { max-width: 44%; }
 .rs-next .rs-where { font-style: italic; }
 .js .river:not(.shown) .rs { opacity: .25; }
 .js .river .rs { transition: opacity .5s; }
@@ -451,6 +459,6 @@ body { overflow-x: clip; }
     .rs-next .rs-ic svg.rs-scene { width: 100%; max-width: 300px; height: auto; margin: 0; }
     .rs-next .rs-when, .rs-next .rs-where, .rs-next .rs-txt { max-width: none; }
     .rs-dot, .rs-next .rs-dot { position: absolute; left: -36px; top: 1px; margin: 0; }
-    .rs-when, .rs-where, .rs-txt { grid-column: 1; }
+    .rs-when, .rs-where, .rs-pins, .rs-txt { grid-column: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .river.flowing .river-water .flow { animation: none; } }

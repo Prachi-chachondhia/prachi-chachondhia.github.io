@@ -30,8 +30,9 @@
       const g = p.x > W / 2 ? gr : gl, s = g === gr ? 1 : -1;
       d += wave(p, { x: g, y: p.y }, 10) + C({ x: g + 20 * s, y: p.y }, { x: g + 20 * s, y: q.y }, { x: g, y: q.y }) + wave({ x: g, y: q.y }, q, -10);
     }
-    const z = P[P.length - 1];   // the last stretch runs on under the street that is still to be built
-    return d + wave(z, { x: W - 30, y: z.y + 4 }, 12);
+    const z = P[P.length - 1], y = P[P.length - 2];   // the last stretch runs on, the way the river was going
+    const left = Math.abs(z.y - y.y) < 60 ? z.x < y.x : y.x > W / 2;
+    return d + wave(z, { x: left ? Math.max(4, z.x - 34) : W - 30, y: z.y + 3 }, left ? 4 : 12);
   }
   function draw() {
     const d = shape(); if (d === last) return; last = d;
