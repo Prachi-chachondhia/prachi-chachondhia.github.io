@@ -373,8 +373,25 @@ body { overflow-x: clip; }
 .w-hold:active { border-color: #ffe4ab; }
 .w-hold:focus-visible { outline: 3px solid #92bcf3; outline-offset: 2px; }
 [data-theme="dark"] .walk { box-shadow: 0 0 0 1px #2a303c, var(--shadow); }
-.w-sim i.m { background: #6aaaff; } .w-sim i.f { background: #ff86bb; } .w-sim i.l { background: #fff3cf; box-shadow: 0 0 6px 2px rgba(255, 200, 110, .7); border-radius: 50%; } .w-sim i.t { background: #56a86e; border-radius: 50%; }
-.w-sim i:first-child { margin-left: 0; }
+.w-sim { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.w-sim .ic { display: inline-flex; width: 16px; height: 20px; margin-right: -8px; vertical-align: -5px; }
+.w-sim .ic svg { width: 100%; height: 100%; overflow: visible; }
+.w-sim .ic.she { color: #ffc45e; } .w-sim .ic.m { color: #6aaaff; fill: #6aaaff; } .w-sim .ic.f { color: #ff86bb; fill: #ff86bb; }
+.w-sim .ic.l, .w-sim .ic.x { color: #a7adb8; } .w-sim .ic.t { color: #2f7a4a; }
+/* how she feels, as a face on the map */
+.walk-mood { position: absolute; right: 12px; top: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px 3px 6px; border-radius: 999px; background: rgba(12, 15, 21, .8); border: 1px solid #39404f; color: #e9e5dc; font: max(10pt, .86em)/1.4 "Courier Prime", "Courier New", Courier, monospace; transition: border-color .4s; pointer-events: none; }
+.walk-mood b { font-weight: 400; color: #a49e93; }
+.walk-mood span { font-weight: 700; }
+.walk-mood svg { width: 22px; height: 22px; flex: none; }
+.walk-mood svg circle:first-child { fill: #7ddc8a; transition: fill .4s; }
+.walk-mood svg .e { fill: #1d1c1a; } .walk-mood svg .m { fill: none; stroke: #1d1c1a; stroke-width: 1.5; stroke-linecap: round; }
+.walk-mood[data-m="at ease"] { border-color: #7ddc8a; } .walk-mood[data-m="at ease"] span { color: #9ee8a8; }
+.walk-mood[data-m="alert"] { border-color: #ffc45e; } .walk-mood[data-m="alert"] span { color: #ffc45e; } .walk-mood[data-m="alert"] svg circle:first-child { fill: #ffc45e; }
+.walk-mood[data-m="uneasy"] { border-color: #ff7a6b; } .walk-mood[data-m="uneasy"] span { color: #ff9b8f; } .walk-mood[data-m="uneasy"] svg circle:first-child { fill: #ff7a6b; }
+.walk-mood[hidden] { display: none; }
+@media (max-width: 760px) { .walk-mood b { display: none; } }
+.w-light { border-color: #ffc45e !important; color: #ffe4ab !important; background: rgba(255, 196, 94, .14) !important; font-weight: 700 !important; }
+.w-light::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 8px; border-radius: 50%; background: #fff3cf; box-shadow: 0 0 8px 3px rgba(255, 200, 110, .75); vertical-align: 0; }
 /* Day in the walk game: a light panel to match the daytime map */
 .walk.is-day { background: #fbf8f2; color: #1d1c1a; }
 .walk.is-day a, .walk.is-day .w-more .textlink { color: #1d58a3; }
@@ -391,7 +408,11 @@ body { overflow-x: clip; }
 .walk.is-day .walk-when { border-color: #d9cfbf; }
 .walk.is-day .walk-when button { color: #5c574f; }
 .walk.is-day .walk-when button[aria-pressed="true"] { background: #c46f12; color: #fff; }
-.walk.is-day .w-sim i.m { background: #2f6fce; } .walk.is-day .w-sim i.f { background: #cf3f86; } .walk.is-day .w-sim i.t { background: #4a8a34; }
+.walk.is-day .w-sim .ic.she { color: #c46f12; } .walk.is-day .w-sim .ic.m { color: #2f6fce; fill: #2f6fce; } .walk.is-day .w-sim .ic.f { color: #cf3f86; fill: #cf3f86; } .walk.is-day .w-sim .ic.t { color: #4f9a3a; } .walk.is-day .w-sim .ic.l { color: #7d776c; }
+.walk.is-day .walk-mood { background: rgba(255, 253, 248, .92); border-color: #d9cfbf; color: #1d1c1a; }
+.walk.is-day .walk-mood b { color: #6b655c; }
+.walk.is-day .walk-mood[data-m="at ease"] { border-color: #3f9a52; } .walk.is-day .walk-mood[data-m="at ease"] span { color: #2c7a3d; }
+.walk.is-day .walk-mood[data-m="alert"] { border-color: #c98a2c; } .walk.is-day .walk-mood[data-m="alert"] span { color: #a8600f; }
 [data-theme="dark"] .walk.is-day { box-shadow: 0 0 0 1px #2a303c, var(--shadow); }
 
 /* ---------- about: the story as a river (js/river.js draws the water through the dots) ---------- */

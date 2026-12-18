@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://prachi-chachondhia.github.io/assets/img/street/market-night.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <!-- Raise v after changing the stylesheet or a script, so browsers fetch the new copy. -->
-<link rel="stylesheet" href="css/style.css?v=16">
+<link rel="stylesheet" href="css/style.css?v=17">
 <script>
   document.documentElement.className = 'js';
   /* The page keeps Bhopal time: night from sunset to sunrise in Bhopal (23.26 N, 77.41 E, IST),
@@ -33,10 +33,10 @@
     if (t === 'dark' || (t !== 'light' && window.BHOPAL().night)) document.documentElement.setAttribute('data-theme', 'dark');
   } catch (e) { if (window.BHOPAL().night) document.documentElement.setAttribute('data-theme', 'dark'); }
 </script>
-<script src="js/site.js?v=16" defer></script>
-<script src="js/route.js?v=16" defer></script>
-<script src="js/river.js?v=16" defer></script>
-<script src="js/walk.js?v=16" defer></script>
+<script src="js/site.js?v=17" defer></script>
+<script src="js/route.js?v=17" defer></script>
+<script src="js/river.js?v=17" defer></script>
+<script src="js/walk.js?v=17" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -61,10 +61,10 @@
       <p class="op-line">How do Bhopal&rsquo;s streets change after dark? <b>Walk her home.</b></p>
       <p class="bhopal-time"></p>
     </div>
-    <div class="walk" id="walkgame" data-src="js/walk-data.js?v=16" hidden>
+    <div class="walk" id="walkgame" data-src="js/walk-data.js?v=17" hidden>
       <div class="walk-map"><canvas aria-label="Map of central Bhopal with the walk"></canvas><div class="walk-top"><span class="walk-clock" aria-hidden="true">10:00 pm</span><span class="walk-when" role="group" aria-label="Time of day"><button type="button" data-t="night" aria-pressed="true">Night</button><button type="button" data-t="day" aria-pressed="false">Day</button></span></div></div>
       <div class="walk-panel" aria-live="polite"><p class="w-q">Loading Bhopal&rsquo;s streets&hellip;</p></div>
-      <p class="walk-note">Routes, parks and landmarks come from OpenStreetMap. The people, streetlights and roadside trees are a simulation, placed by road type and time of day to show what she reacts to: they are not survey data, and this is a game, not safety advice. Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+      <p class="walk-note">Routes, parks and landmarks come from OpenStreetMap. The people, streetlights, trees, shops and traffic are a simulation, placed by road type and time of day to show what she reacts to, and so is how she feels: they are not survey data, and this is a game, not safety advice. Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
     </div>
     <noscript><p>A game on Bhopal&rsquo;s streets: walk a woman home at 10 pm or 2 pm, choosing between a shortcut and the main roads, past streetlights, trees and groups of people. It needs JavaScript.</p></noscript>
   </section>
