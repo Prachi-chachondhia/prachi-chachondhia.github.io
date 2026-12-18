@@ -12,7 +12,7 @@
 <meta property="og:image" content="assets/img/street/market-night.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <!-- Raise v after changing the stylesheet or a script, so browsers fetch the new copy. -->
-<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="stylesheet" href="css/style.css?v=11">
 <script>
   document.documentElement.className = 'js';
   /* The page keeps Bhopal time: night from sunset to sunrise in Bhopal (23.26 N, 77.41 E, IST),
@@ -32,11 +32,11 @@
     if (t === 'dark' || (t !== 'light' && window.BHOPAL().night)) document.documentElement.setAttribute('data-theme', 'dark');
   } catch (e) { if (window.BHOPAL().night) document.documentElement.setAttribute('data-theme', 'dark'); }
 </script>
-<script src="js/site.js?v=10" defer></script>
-<script src="js/street.js?v=10" defer></script>
-<script src="js/photos.js?v=10" defer></script>
-<script src="js/route.js?v=10" defer></script>
-<script src="js/walk.js?v=10" defer></script>
+<script src="js/site.js?v=11" defer></script>
+<script src="js/street.js?v=11" defer></script>
+<script src="js/photos.js?v=11" defer></script>
+<script src="js/route.js?v=11" defer></script>
+<script src="js/walk.js?v=11" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -65,7 +65,7 @@
       <p class="op-line">How do Bhopal&rsquo;s streets change after dark? <b>Walk her home.</b></p>
       <p class="bhopal-time"></p>
     </div>
-    <div class="walk" id="walkgame" data-src="js/walk-data.js?v=10" hidden>
+    <div class="walk" id="walkgame" data-src="js/walk-data.js?v=11" hidden>
       <div class="walk-map"><canvas aria-label="Map of central Bhopal at night"></canvas><span class="walk-clock" aria-hidden="true">10:00 pm</span></div>
       <div class="walk-panel" aria-live="polite"><p class="w-q">Loading Bhopal&rsquo;s streets&hellip;</p></div>
       <p class="walk-note">The two routes come from OpenStreetMap road types only. Main roads are usually better lit and busier after dark, but not always: this is a game, not safety advice. Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
@@ -97,7 +97,6 @@
     <div class="sec-h"><h2 id="about">About</h2></div>
     <div class="sec-b">
     <div class="welcome">
-      <figure><img src="assets/img/portrait.jpg" width="1292" height="688" alt="Prachi under bare winter branches, looking away from the camera"></figure>
       <div class="story">
         <p>In a rural district, what a girl can do is often shaped by how far she can travel and at what hour. I grew up in such a district and left for a city at fourteen, where those boundaries began to loosen. I carried with me a habit of finding stories everywhere: in novels, photographs that hold a moment a second longer, and songs that make quiet days feel full.</p>
         <p>Years later, I returned to the school my grandfather had built in our village. One girl told me I was lucky to live in a city. Her remark stayed with me. I realised that living in a city does not necessarily mean having the freedom to move through it. That freedom is shaped, in part, by the streets themselves and how they change after dark.</p>
