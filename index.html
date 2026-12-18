@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prachi Chachondhia</title>
-<meta name="claude:search" content="A personal academic homepage for a PhD researcher who studies women's safety on Bhopal's streets by day and after dark. It opens with a night-time game on Bhopal's real street map: a woman walks home and the visitor chooses between a shortcut through lanes and the main roads. The page keeps Bhopal time and turns to night after sunset there. Then her introduction, her story, real day and night street photographs with a safety question, the Atlas, her startup, papers, news, lab photos and travel photographs, with a transit-line progress bar under the menu. Map-and-paper look with a sodium-lamp amber accent.">
+<meta name="claude:search" content="A personal academic homepage for a PhD researcher who studies women's safety on Bhopal's streets by day and after dark. It opens with a game on Bhopal's real street map, by night or by day: a woman walks home past simulated groups of people, streetlights and trees, thinking out loud, and the visitor chooses between a shortcut through lanes and the main roads; Bhopal landmarks mark the map. The page keeps Bhopal time and turns to night after sunset there. Then her introduction, her story, real day and night street photographs with a safety question, the Atlas, her startup, papers, news, lab photos and travel photographs, with a transit-line progress bar under the menu. Map-and-paper look with a sodium-lamp amber accent.">
 <meta name="description" content="Prachi Chachondhia, PhD researcher at the GeoAI4Cities Lab, IISER Bhopal, and co-founder of Netrica.AI. How streets shape women's freedom to move through a city, by day and after dark.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Prachi Chachondhia">
@@ -12,7 +12,7 @@
 <meta property="og:image" content="assets/img/street/market-night.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <!-- Raise v after changing the stylesheet or a script, so browsers fetch the new copy. -->
-<link rel="stylesheet" href="css/style.css?v=12">
+<link rel="stylesheet" href="css/style.css?v=13">
 <script>
   document.documentElement.className = 'js';
   /* The page keeps Bhopal time: night from sunset to sunrise in Bhopal (23.26 N, 77.41 E, IST),
@@ -32,11 +32,11 @@
     if (t === 'dark' || (t !== 'light' && window.BHOPAL().night)) document.documentElement.setAttribute('data-theme', 'dark');
   } catch (e) { if (window.BHOPAL().night) document.documentElement.setAttribute('data-theme', 'dark'); }
 </script>
-<script src="js/site.js?v=12" defer></script>
-<script src="js/street.js?v=12" defer></script>
-<script src="js/photos.js?v=12" defer></script>
-<script src="js/route.js?v=12" defer></script>
-<script src="js/walk.js?v=12" defer></script>
+<script src="js/site.js?v=13" defer></script>
+<script src="js/street.js?v=13" defer></script>
+<script src="js/photos.js?v=13" defer></script>
+<script src="js/route.js?v=13" defer></script>
+<script src="js/walk.js?v=13" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -60,17 +60,17 @@
   </header>
 
   <main id="main">
-  <section class="opening" id="walk" aria-label="Walk home at night: a game on Bhopal&rsquo;s real streets">
+  <section class="opening" id="walk" aria-label="Walk her home, by night or by day: a game on Bhopal&rsquo;s real streets">
     <div class="op-head">
       <p class="op-line">How do Bhopal&rsquo;s streets change after dark? <b>Walk her home.</b></p>
       <p class="bhopal-time"></p>
     </div>
-    <div class="walk" id="walkgame" data-src="js/walk-data.js?v=12" hidden>
-      <div class="walk-map"><canvas aria-label="Map of central Bhopal at night"></canvas><span class="walk-clock" aria-hidden="true">10:00 pm</span></div>
+    <div class="walk" id="walkgame" data-src="js/walk-data.js?v=13" hidden>
+      <div class="walk-map"><canvas aria-label="Map of central Bhopal with the walk"></canvas><div class="walk-top"><span class="walk-clock" aria-hidden="true">10:00 pm</span><span class="walk-when" role="group" aria-label="Time of day"><button type="button" data-t="night" aria-pressed="true">Night</button><button type="button" data-t="day" aria-pressed="false">Day</button></span></div></div>
       <div class="walk-panel" aria-live="polite"><p class="w-q">Loading Bhopal&rsquo;s streets&hellip;</p></div>
-      <p class="walk-note">The two routes come from OpenStreetMap road types only. Main roads are usually better lit and busier after dark, but not always: this is a game, not safety advice. Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+      <p class="walk-note">Routes, parks and landmarks come from OpenStreetMap. The people, streetlights and roadside trees are a simulation, placed by road type and time of day to show what she reacts to: they are not survey data, and this is a game, not safety advice. Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
     </div>
-    <noscript><p>A game on Bhopal&rsquo;s streets: choose between a shortcut and the main roads on a walk home at 10 pm. It needs JavaScript.</p></noscript>
+    <noscript><p>A game on Bhopal&rsquo;s streets: walk a woman home at 10 pm or 2 pm, choosing between a shortcut and the main roads, past streetlights, trees and groups of people. It needs JavaScript.</p></noscript>
   </section>
 
   <section class="intro">

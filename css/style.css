@@ -332,7 +332,11 @@ body { overflow-x: clip; }
 .walk a { color: #92bcf3; }
 .walk-map { position: relative; min-height: 420px; }
 .walk-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: pan-y; }
-.walk-clock { position: absolute; left: 12px; top: 10px; padding: 2px 9px; border-radius: 3px; background: rgba(12, 15, 21, .8); color: #ffc45e; font: 700 1.05em/1.5 "Courier Prime", "Courier New", Courier, monospace; }
+.walk-top { position: absolute; left: 12px; top: 10px; display: flex; align-items: center; gap: 8px; }
+.walk-clock { padding: 2px 9px; border-radius: 3px; background: rgba(12, 15, 21, .8); color: #ffc45e; font: 700 1.05em/1.5 "Courier Prime", "Courier New", Courier, monospace; }
+.walk-when { display: inline-flex; border: 1px solid #39404f; border-radius: 999px; overflow: hidden; background: rgba(12, 15, 21, .8); }
+.walk-when button { min-height: 32px; padding: 2px 13px; border: 0; background: none; color: #c9c3b8; font: 700 max(10pt, .86em)/1 "Courier Prime", "Courier New", Courier, monospace; cursor: pointer; }
+.walk-when button[aria-pressed="true"] { background: #ffc45e; color: #1d1c1a; }
 .walk-panel { padding: 18px 18px 8px; border-left: 1px solid #222733; font-size: .94em; }
 .walk-panel p { margin: 0 0 .8em; }
 .w-walks { display: flex; flex-direction: column; gap: 8px; }
@@ -369,3 +373,23 @@ body { overflow-x: clip; }
 .w-hold:active { border-color: #ffe4ab; }
 .w-hold:focus-visible { outline: 3px solid #92bcf3; outline-offset: 2px; }
 [data-theme="dark"] .walk { box-shadow: 0 0 0 1px #2a303c, var(--shadow); }
+.w-sim i.m { background: #6aaaff; } .w-sim i.f { background: #ff86bb; } .w-sim i.l { background: #fff3cf; box-shadow: 0 0 6px 2px rgba(255, 200, 110, .7); border-radius: 50%; } .w-sim i.t { background: #56a86e; border-radius: 50%; }
+.w-sim i:first-child { margin-left: 0; }
+/* Day in the walk game: a light panel to match the daytime map */
+.walk.is-day { background: #fbf8f2; color: #1d1c1a; }
+.walk.is-day a, .walk.is-day .w-more .textlink { color: #1d58a3; }
+.walk.is-day .walk-panel, .walk.is-day .walk-note { border-color: #e1d8c9; }
+.walk.is-day .w-walks button, .walk.is-day .w-btn, .walk.is-day .w-opt { background: #fff; color: #1d1c1a; border-color: #d9cfbf; }
+.walk.is-day .w-opt span, .walk.is-day .w-now { color: #5c574f; }
+.walk.is-day .w-now b { color: #1d1c1a; }
+.walk.is-day .w-bar { background: #e6dfd2; }
+.walk.is-day .w-key, .walk.is-day .w-roads, .walk.is-day .walk-note { color: #6b655c; }
+.walk.is-day .w-opt.short b { color: #1f6fc4; } .walk.is-day .w-opt.main b { color: #b0600c; }
+.walk.is-day .w-opt.short:hover { border-color: #1f6fc4; } .walk.is-day .w-opt.main:hover, .walk.is-day .w-walks button:hover, .walk.is-day .w-btn:hover { border-color: #c46f12; }
+.walk.is-day .w-hold { color: #7a4a08; border-color: #c98a2c; background: linear-gradient(90deg, rgba(201, 138, 44, .28) var(--go), #fff var(--go)); }
+.walk.is-day .walk-clock, .walk.is-day .walk-when { background: rgba(255, 253, 248, .9); color: #a8600f; }
+.walk.is-day .walk-when { border-color: #d9cfbf; }
+.walk.is-day .walk-when button { color: #5c574f; }
+.walk.is-day .walk-when button[aria-pressed="true"] { background: #c46f12; color: #fff; }
+.walk.is-day .w-sim i.m { background: #2f6fce; } .walk.is-day .w-sim i.f { background: #cf3f86; } .walk.is-day .w-sim i.t { background: #4a8a34; }
+[data-theme="dark"] .walk.is-day { box-shadow: 0 0 0 1px #2a303c, var(--shadow); }

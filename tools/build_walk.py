@@ -78,6 +78,30 @@ for g in w.geometry:
         s = p.simplify(6); ring = []
         for c in s.exterior.coords: ring += list(q(c))
         water.append(ring)
+# parks and other green areas (OSM green_areas), for greenery along the walk
+gr = gpd.read_file(G, layer='green_areas', bbox=(X0, Y0, X1, Y1)).clip((X0, Y0, X1, Y1))
+green = []
+for g in gr.geometry:
+    for p in (g.geoms if g.geom_type == 'MultiPolygon' else [g]):
+        if p.geom_type != 'Polygon' or p.area < 1500: continue
+        s = p.simplify(4); ring = []
+        for c in s.exterior.coords: ring += list(q(c))
+        if len(ring) >= 6: green.append(ring)
+# landmarks: positions from OSM features of these names (facilities, buildings, transport)
+to_utm = Transformer.from_crs(4326, 32643, always_xy=True)
+LM = [('Taj-ul-Masajid', 'mosque', 77.3928, 23.2629), ('Moti Masjid', 'mosque', 77.3994, 23.2556), ('Jama Masjid', 'mosque', 77.4020, 23.2587),
+      ('Birla Mandir', 'temple', 77.4086, 23.2383), ('State Museum', 'museum', 77.3855, 23.2356), ('Manav Sangrahalaya', 'museum', 77.3749, 23.2401),
+      ('Vidhan Bhavan', 'dome', 77.4134, 23.2404), ('Lal Parade Ground', 'ground', 77.4135, 23.2456), ('DB City Mall', 'mall', 77.4299, 23.2326),
+      ('Bhopal Junction', 'station', 77.4134, 23.2663), ('Rani Kamlapati station', 'station', 77.4397, 23.2214)]
+marks = [list(q(to_utm.transform(lon, lat))) + [kind, name] for name, kind, lon, lat in LM]
+# lake names, placed inside the part of each lake on the map
+from shapely.geometry import box
+lakes = []
+for nm in ('Upper Lake', 'Lower Lake'):
+    row = w[w['name'] == nm]
+    if len(row):
+        part = row.geometry.iloc[0].intersection(box(X0, Y0, X1, Y1))
+        if not part.is_empty: pt = part.representative_point(); lakes.append(list(q((pt.x, pt.y))) + [nm])
 # preset walks, from Atlas place points and OSM transit stops
 tp = gpd.read_file(G, layer='transport_points', bbox=(X0, Y0, X1, Y1))
 def stop(name):
@@ -91,11 +115,11 @@ P = {'New Market': q((745605, 2571592)), 'Kotra': q((745191, 2569724)), 'Arera C
      'Bhopal Junction': stop('Bhopal Junction'), 'M P Nagar': q((748915, 2571456)), 'Sanjay Complex': q((745792, 2570347))}
 walks = [['Rani Kamlapati station', 'Char Imli'], ['Roshanpura', 'Panchsheel Nagar'], ['New Market', 'Kotra']]
 data = {'w': round((X1 - X0) / U), 'h': round((Y1 - Y0) / U), 'u': U, 'n': [v for c in N for v in c], 'e': E, 'names': names,
-        'water': water, 'places': P, 'walks': walks}
+        'water': water, 'green': green, 'marks': marks, 'lakes': lakes, 'places': P, 'walks': walks}
 js = ('/* Walkable streets of central Bhopal for the "Walk home at night" game: OpenStreetMap (ODbL), extract of 7 Dec 2026, '
       'split at junctions. Built by tools/build_walk.py; do not edit by hand. */\nwindow.WALK=' + json.dumps(data, separators=(',', ':'), ensure_ascii=False) + ';\n')
 open(OUT, 'w', encoding='utf-8').write(js)
 km = [0, 0, 0]
 for e in E: km[e[2]] += e[3] / 1000
-print('nodes', len(N), 'edges', len(E), 'km by class', [round(x) for x in km], 'names', len(names), 'water', len(water), 'bytes', len(js.encode()))
+print('nodes', len(N), 'edges', len(E), 'km by class', [round(x) for x in km], 'names', len(names), 'water', len(water), 'green', len(green), 'marks', len(marks), 'lakes', lakes, 'bytes', len(js.encode()))
 print('places', P)
