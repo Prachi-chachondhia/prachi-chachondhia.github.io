@@ -58,8 +58,17 @@ h2 {
 h2 small { font-weight: 400; color: var(--dim); font-size: .7em; letter-spacing: 0; }
 h3 { margin: 1.8em 0 .5em; font-size: 1em; }
 
-/* ---------- top: who I am, and the street ---------- */
-.intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 44px; align-items: start; }
+/* ---------- top: one line and the walk game, then who I am ---------- */
+.opening { margin: 26px 0 0; }
+.op-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 28px; margin: 0 0 14px; }
+.op-line { margin: 0; font-size: 1.32em; line-height: 1.35; }
+.op-line b { color: var(--lamp); }
+.bhopal-time { margin: 0; color: var(--dim); font-size: .92em; }
+.bhopal-time .textlink { margin-left: 2px; }
+.intro { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 44px; align-items: start; margin-top: 44px; }
+.intro-side { padding-top: 8px; }
+.intro-side > p:first-child { margin-top: 0; }
+.sec-b > .street { max-width: 820px; }
 .who { display: flex; gap: 18px; align-items: center; margin-bottom: 18px; }
 .who img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; object-position: 45% 40%; flex: none; box-shadow: 0 0 0 3px var(--card), 0 0 0 4px var(--rule); }
 .role { margin: 6px 0 0; color: var(--dim); line-height: 1.4; }
@@ -216,17 +225,9 @@ ul.rows, ul.plain { list-style: none; padding: 0; margin: 0; }
     .lb-prev, .lb-next { top: auto; bottom: 8px; transform: none; }
 }
 
-/* ---------- the city map band and the route line (js/city.js) ---------- */
-:root {
-    --map-ground: #ece5d8; --map-water: #a9c6d2; --map-green: #d3ddc0;
-    --map-main: rgba(29, 28, 26, .8); --map-sec: rgba(29, 28, 26, .62); --map-ter: rgba(29, 28, 26, .48); --map-local: rgba(29, 28, 26, .22);
-    --lit-main: #b23b27; --lit-sec: #c46f12; --lit-ter: #1f639a; --lit-local: #34302b; --map-glow: rgba(168, 96, 15, .07);
-}
-[data-theme="dark"] {
-    --map-ground: #0d1016; --map-water: #132838; --map-green: #121b16;
-    --map-main: rgba(239, 180, 92, .55); --map-sec: rgba(239, 180, 92, .42); --map-ter: rgba(239, 180, 92, .3); --map-local: rgba(205, 192, 168, .12);
-    --lit-main: #ffdc98; --lit-sec: #ffcd7c; --lit-ter: #f6bb66; --lit-local: #e9ad5a; --map-glow: rgba(255, 186, 96, .2);
-}
+/* ---------- map colours (photo frames) and the route line under the menu (js/route.js) ---------- */
+:root { --map-ground: #ece5d8; }
+[data-theme="dark"] { --map-ground: #0d1016; }
 body { overflow-x: clip; }
 .js .top { margin-bottom: 0; border-bottom-color: transparent; }
 .route { position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; border-radius: 2px; background: var(--rule); }
@@ -237,46 +238,6 @@ body { overflow-x: clip; }
 .route .me { position: absolute; left: var(--f, 0%); top: 50%; width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; border-radius: 50%; background: var(--lamp); box-shadow: 0 0 0 3px var(--bg); pointer-events: none; }
 .top nav a[aria-current] { color: var(--lamp); }
 
-.city { display: none; }
-.js .city {
-    display: block; position: relative; margin: 0 calc(50% - 50vw) 32px; height: clamp(260px, 29vw, 400px);
-    background: var(--map-ground); overflow: hidden;
-}
-.city canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: pan-y; }
-.city .pins { position: absolute; inset: 0; pointer-events: none; }
-.city .pins button {
-    position: absolute; pointer-events: auto; display: flex; align-items: center; gap: 6px; white-space: nowrap;
-    margin: -22px 0 0 -22px; padding: 0 10px 0 15px; min-height: 44px; border: 0; background: none; cursor: pointer;
-    font: 700 max(10pt, .76em)/1 "Courier Prime", "Courier New", Courier, monospace; color: var(--fg);
-}
-.city .pins button.flip { flex-direction: row-reverse; padding: 0 15px 0 10px; margin-left: 22px; transform: translateX(-100%); }
-.city .pins button.low { flex-direction: column; gap: 4px; padding: 15px 0 0; min-height: 0; margin: -22px 0 0; transform: translateX(-50%); }
-.city .pins i { width: 14px; height: 14px; flex: none; border-radius: 50%; background: var(--bg); border: 3px solid var(--lamp); box-shadow: 0 1px 3px rgba(0, 0, 0, .35); }
-.city .pins span { padding: 3px 6px; border-radius: 3px; background: color-mix(in srgb, var(--card) 88%, transparent); box-shadow: var(--shadow); }
-.city .pins button.on i { background: var(--lamp); }
-.city .pins button.on span, .city .pins button:hover span { background: var(--fg); color: var(--bg); }
-.city .key, .city .rose-box, .city .credit {
-    position: absolute; margin: 0; background: color-mix(in srgb, var(--card) 90%, transparent);
-    border-radius: 4px; box-shadow: var(--shadow); pointer-events: none;
-}
-.city .key { left: max(16px, calc(50vw - 520px)); bottom: 16px; max-width: 330px; padding: 9px 12px; font-size: .84em; line-height: 1.45; }
-.city .key p { margin: 0; }
-.city .readout { min-height: 1.45em; margin-top: 4px !important; font-family: "Courier Prime", "Courier New", Courier, monospace; color: var(--lamp); }
-.city .rose-box { right: max(16px, calc(50vw - 520px)); top: 16px; width: 120px; padding: 8px 8px 6px; text-align: center; }
-.city .rose { width: 84px; height: 84px; display: block; margin: 0 auto; overflow: visible; }
-.city .rose circle, .city .rose path { fill: none; stroke: var(--rule); stroke-width: 1; }
-.city .rose .wedges { fill: var(--lamp); fill-opacity: .8; stroke: var(--card); stroke-width: .4; }
-.city .rose-box figcaption { font-size: max(10pt, .72em); line-height: 1.25; color: var(--dim); margin-top: 3px; }
-.city .credit { right: max(16px, calc(50vw - 520px)); bottom: 8px; padding: 1px 6px; font-size: max(10pt, .68em); color: var(--dim); box-shadow: none; pointer-events: auto; }
-.city .credit a { color: var(--dim); }
-@media (max-width: 700px) {
-    .js .city { height: auto; overflow: visible; background: none; }
-    .city canvas { position: relative; height: 260px; }
-    .city .pins { bottom: auto; height: 260px; }
-    .city .key { position: static; max-width: none; margin: 10px 16px 0; box-shadow: none; background: none; padding: 0; }
-    .city .rose-box { display: none; }
-    .city .credit { top: 234px; bottom: auto; }
-}
 
 /* ---------- sections: a title rail on the left, on one line like the stops of a route ---------- */
 .secs { position: relative; margin-top: 56px; }
@@ -407,9 +368,6 @@ body { overflow-x: clip; }
     .walk-map { min-height: 0; aspect-ratio: 1 / 1; }
     .walk-panel { border-left: 0; border-top: 1px solid #222733; }
 }
-.city .key a, .city .key button { pointer-events: auto; }
-.city .bhopal-time { margin-top: 6px !important; }
-.city .bhopal-time .textlink { margin-left: 2px; }
 .w-now { color: #c9c3b8; min-height: 2.6em; }
 .w-now b { color: #e9e5dc; }
 .w-go { margin: 0 0 .6em !important; }
@@ -418,3 +376,4 @@ body { overflow-x: clip; }
   touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .w-hold:active { border-color: #ffe4ab; }
 .w-hold:focus-visible { outline: 3px solid #92bcf3; outline-offset: 2px; }
+[data-theme="dark"] .walk { box-shadow: 0 0 0 1px #2a303c, var(--shadow); }

@@ -4,7 +4,7 @@
 const root = document.documentElement;
 
 /* Night / Day: the page keeps Bhopal time (window.BHOPAL, in index.html) until the visitor
-   picks day or night with the switch; "Follow Bhopal time" on the map hands it back to the clock. */
+   picks day or night with the switch; "Follow Bhopal time" (above the walk game) hands it back to the clock. */
 const toggle = document.getElementById('theme'), clockEl = document.querySelector('.bhopal-time');
 const hm = m => { m = Math.round(m) % 1440; const h = Math.floor(m / 60), mm = m % 60; return `${h % 12 || 12}:${String(mm).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
 const chosen = () => { try { return localStorage.getItem('theme'); } catch (e) { return null; } };
@@ -14,10 +14,10 @@ function refresh() {
   if (t === 'dark') root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
   if (toggle) { toggle.textContent = t === 'dark' ? 'Day' : 'Night'; toggle.setAttribute('aria-pressed', String(t === 'dark')); }
   if (clockEl && window.BHOPAL) {
-    const now = `It is ${hm(sun.min)} in Bhopal`;
-    clockEl.textContent = pick ? `${now}. You picked ${pick === 'dark' ? 'night' : 'day'}. `
-      : sun.night ? `${now}, after dark, so the page is at night. The sun rises at ${hm(sun.rise)}.`
-      : `${now}. The page turns to night at sunset, ${hm(sun.set)}.`;
+    const now = `Now in Bhopal: ${hm(sun.min)}`;
+    clockEl.textContent = pick ? `${now}. You picked ${pick === 'dark' ? 'night' : 'day'} for this page. `
+      : sun.night ? `${now}, after dark, so this page is at night. The sun rises at ${hm(sun.rise)}.`
+      : `${now}. This page turns to night at sunset, ${hm(sun.set)}.`;
     if (pick) {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'textlink'; b.textContent = 'Follow Bhopal time';
       b.addEventListener('click', () => { try { localStorage.removeItem('theme'); } catch (e) { /* private mode */ } refresh(); });

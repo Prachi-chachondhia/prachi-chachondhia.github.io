@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prachi Chachondhia</title>
-<meta name="claude:search" content="A personal academic homepage for a PhD researcher who studies women's safety on Bhopal's streets by day and after dark. It opens on a map of the city's streets and lakes that lights up under the pointer like a street lamp, with pins that open real day and night street photographs; visitors drag night across them and answer whether they would walk there alone. Projects, papers, lab photos and travel diary pages follow, with a transit-line progress bar under the menu. Map-and-paper look with a sodium-lamp amber accent, like an urban analytics portfolio.">
+<meta name="claude:search" content="A personal academic homepage for a PhD researcher who studies women's safety on Bhopal's streets by day and after dark. It opens with a night-time game on Bhopal's real street map: a woman walks home and the visitor chooses between a shortcut through lanes and the main roads. The page keeps Bhopal time and turns to night after sunset there. Then her introduction, her story, real day and night street photographs with a safety question, the Atlas, her startup, papers, news, lab photos and travel photographs, with a transit-line progress bar under the menu. Map-and-paper look with a sodium-lamp amber accent.">
 <meta name="description" content="Prachi Chachondhia, PhD researcher at the GeoAI4Cities Lab, IISER Bhopal, and co-founder of Netrica.AI. How streets shape women's freedom to move through a city, by day and after dark.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Prachi Chachondhia">
@@ -12,7 +12,7 @@
 <meta property="og:image" content="assets/img/street/market-night.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <!-- Raise v after changing the stylesheet or a script, so browsers fetch the new copy. -->
-<link rel="stylesheet" href="css/style.css?v=9">
+<link rel="stylesheet" href="css/style.css?v=10">
 <script>
   document.documentElement.className = 'js';
   /* The page keeps Bhopal time: night from sunset to sunrise in Bhopal (23.26 N, 77.41 E, IST),
@@ -32,12 +32,11 @@
     if (t === 'dark' || (t !== 'light' && window.BHOPAL().night)) document.documentElement.setAttribute('data-theme', 'dark');
   } catch (e) { if (window.BHOPAL().night) document.documentElement.setAttribute('data-theme', 'dark'); }
 </script>
-<script src="js/site.js?v=9" defer></script>
-<script src="js/street.js?v=9" defer></script>
-<script src="js/photos.js?v=9" defer></script>
-<script src="js/city-data.js?v=9" defer></script>
-<script src="js/city.js?v=9" defer></script>
-<script src="js/walk.js?v=9" defer></script>
+<script src="js/site.js?v=10" defer></script>
+<script src="js/street.js?v=10" defer></script>
+<script src="js/photos.js?v=10" defer></script>
+<script src="js/route.js?v=10" defer></script>
+<script src="js/walk.js?v=10" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -61,19 +60,17 @@
   </header>
 
   <main id="main">
-  <section class="city" aria-label="Map of Bhopal's streets">
-    <canvas aria-hidden="true"></canvas>
-    <div class="pins"></div>
-    <div class="key">
-      <p><b>Bhopal&rsquo;s streets, lakes and parks.</b> Move across the map and it lights the streets like a lamp, naming the nearest one. The three pins open the streets in the photographs below, or <a href="#walk">walk home at night</a>.</p>
+  <section class="opening" id="walk" aria-label="Walk home at night: a game on Bhopal&rsquo;s real streets">
+    <div class="op-head">
+      <p class="op-line">How do Bhopal&rsquo;s streets change after dark? <b>Walk her home.</b></p>
       <p class="bhopal-time"></p>
-      <p class="readout" aria-live="polite"></p>
     </div>
-    <figure class="rose-box">
-      <svg class="rose" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><path d="M50 6V94M6 50H94"/><path class="wedges"/></svg>
-      <figcaption>Which way the streets run</figcaption>
-    </figure>
-    <p class="credit">Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</p>
+    <div class="walk" id="walkgame" data-src="js/walk-data.js?v=10" hidden>
+      <div class="walk-map"><canvas aria-label="Map of central Bhopal at night"></canvas><span class="walk-clock" aria-hidden="true">10:00 pm</span></div>
+      <div class="walk-panel" aria-live="polite"><p class="w-q">Loading Bhopal&rsquo;s streets&hellip;</p></div>
+      <p class="walk-note">The two routes come from OpenStreetMap road types only. Main roads are usually better lit and busier after dark, but not always: this is a game, not safety advice. Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+    </div>
+    <noscript><p>A game on Bhopal&rsquo;s streets: choose between a shortcut and the main roads on a walk home at 10 pm. It needs JavaScript.</p></noscript>
   </section>
 
   <section class="intro">
@@ -86,42 +83,13 @@
         </div>
       </div>
       <p class="lead">I study how streets set the limits of who can move through a city, and at what hour. My PhD asks how women experience safety on Bhopal&rsquo;s streets by day and after dark, using street-level video, virtual reality, geospatial data and AI.</p>
+    </div>
+    <div class="intro-side">
       <p class="tags">WISE-KIRAN PhD Fellow (DST) &middot; MP Young Scientist Fellow</p>
       <p class="open"><b>Open to research internships</b> in urban planning and urban analytics labs.</p>
       <p>Email: <a href="mailto:prachi23@iiserb.ac.in">prachi23@iiserb.ac.in</a></p>
       <p class="links"><a href="https://drive.google.com/file/d/1UV635CsdXfXf1pB-7bGYML4MrY740puI/view?usp=drive_link">CV</a> &middot; <a href="https://scholar.google.com/citations?hl=en&amp;user=gugBurQAAAAJ">Google Scholar</a> &middot; <a href="https://www.researchgate.net/profile/Prachi-Chachondhia">ResearchGate</a> &middot; <a href="https://www.linkedin.com/in/prachi-chachondhia">LinkedIn</a> &middot; <a href="https://twitter.com/KKhwabida">X</a></p>
     </div>
-
-    <figure id="street" class="street" data-mode="quiz" data-loc="market" data-p="0">
-      <div class="stage">
-        <img class="ph day" src="assets/img/street/market-day.jpg" width="1600" height="900" alt="A market street in Bairagarh by day: shop signs, goods out on the footpath, scooters parked and a couple riding down the middle of the road.">
-        <img class="ph night" src="assets/img/street/market-night.jpg" width="1600" height="900" alt="The same street after dark: most shutters down, one glaring street lamp, a food stall still lit on the right.">
-        <img class="sg day" src="assets/img/street/market-day-seg.png" width="1200" height="675" alt="">
-        <img class="sg night" src="assets/img/street/market-night-seg.png" width="1200" height="675" alt="">
-        <span class="tag tnight">Night</span><span class="tag tday">Day</span>
-        <div class="divider" aria-hidden="true"><span></span></div>
-        <div class="spots"></div>
-      </div>
-      <div class="street-tabs" role="tablist" aria-label="How to read the street">
-        <button type="button" role="tab" aria-selected="true" data-mode="quiz">Would you feel safe?</button>
-        <button type="button" role="tab" aria-selected="false" tabindex="-1" data-mode="photo">Day and night</button>
-        <button type="button" role="tab" aria-selected="false" tabindex="-1" data-mode="cues">What I look for</button>
-        <button type="button" role="tab" aria-selected="false" tabindex="-1" data-mode="model">What a model sees</button>
-      </div>
-      <label class="wipe"><span>Day</span><input type="range" min="0" max="100" step="1" value="50" aria-label="How much of the street is shown at night"><span>Night</span></label>
-      <div class="places" role="group" aria-label="Choose a street">
-        <button type="button" data-loc="market" aria-pressed="true">Market street</button>
-        <button type="button" data-loc="trees" aria-pressed="false">Tree-lined road</button>
-        <button type="button" data-loc="flyover" aria-pressed="false">Under a flyover</button>
-      </div>
-      <div class="quiz" aria-live="polite"></div>
-      <div class="legend" aria-hidden="true"></div>
-      <div class="cue-list" role="group" aria-label="Cues in this street"></div>
-      <figcaption>
-        <p class="street-text">The same place in Bhopal, filmed by day and again after dark on my route surveys. Faces and number plates are blurred.</p>
-        <p class="street-note" aria-live="polite"></p>
-      </figcaption>
-    </figure>
   </section>
 
   <div class="secs">
@@ -144,15 +112,39 @@
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="walk">
-    <div class="sec-h"><h2 id="walk">Walk home at night</h2><p class="sub">a game on Bhopal&rsquo;s real streets</p></div>
+  <section class="sec" aria-labelledby="daynight">
+    <div class="sec-h"><h2 id="daynight">Day and night</h2><p class="sub">would you feel safe on these streets?</p></div>
     <div class="sec-b">
-      <div class="walk" id="walkgame" data-src="js/walk-data.js?v=9" hidden>
-        <div class="walk-map"><canvas aria-label="Map of central Bhopal at night"></canvas><span class="walk-clock" aria-hidden="true">10:00 pm</span></div>
-        <div class="walk-panel" aria-live="polite"><p class="w-q">Loading Bhopal&rsquo;s streets&hellip;</p></div>
-        <p class="walk-note">The two routes come from OpenStreetMap road types only. Main roads are usually better lit and busier after dark, but not always: this is a game, not safety advice. Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
-      </div>
-      <noscript><p>A game on Bhopal&rsquo;s streets: choose between a shortcut and the main roads on a walk home at 10 pm. It needs JavaScript.</p></noscript>
+      <figure id="street" class="street" data-mode="quiz" data-loc="market" data-p="0">
+        <div class="stage">
+          <img class="ph day" src="assets/img/street/market-day.jpg" width="1600" height="900" alt="A market street in Bairagarh by day: shop signs, goods out on the footpath, scooters parked and a couple riding down the middle of the road.">
+          <img class="ph night" src="assets/img/street/market-night.jpg" width="1600" height="900" alt="The same street after dark: most shutters down, one glaring street lamp, a food stall still lit on the right.">
+          <img class="sg day" src="assets/img/street/market-day-seg.png" width="1200" height="675" alt="">
+          <img class="sg night" src="assets/img/street/market-night-seg.png" width="1200" height="675" alt="">
+          <span class="tag tnight">Night</span><span class="tag tday">Day</span>
+          <div class="divider" aria-hidden="true"><span></span></div>
+          <div class="spots"></div>
+        </div>
+        <div class="street-tabs" role="tablist" aria-label="How to read the street">
+          <button type="button" role="tab" aria-selected="true" data-mode="quiz">Would you feel safe?</button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-mode="photo">Day and night</button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-mode="cues">What I look for</button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-mode="model">What a model sees</button>
+        </div>
+        <label class="wipe"><span>Day</span><input type="range" min="0" max="100" step="1" value="50" aria-label="How much of the street is shown at night"><span>Night</span></label>
+        <div class="places" role="group" aria-label="Choose a street">
+          <button type="button" data-loc="market" aria-pressed="true">Market street</button>
+          <button type="button" data-loc="trees" aria-pressed="false">Tree-lined road</button>
+          <button type="button" data-loc="flyover" aria-pressed="false">Under a flyover</button>
+        </div>
+        <div class="quiz" aria-live="polite"></div>
+        <div class="legend" aria-hidden="true"></div>
+        <div class="cue-list" role="group" aria-label="Cues in this street"></div>
+        <figcaption>
+          <p class="street-text">The same place in Bhopal, filmed by day and again after dark on my route surveys. Faces and number plates are blurred.</p>
+          <p class="street-note" aria-live="polite"></p>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
