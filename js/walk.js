@@ -250,11 +250,11 @@ function pin(v, text, fill, below) {
   if (!v && v !== 0) return;
   const x = X(N[2 * v]), y = Y(N[2 * v + 1]);
   ctx.beginPath(); ctx.arc(x, y, 7, 0, 7); ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#0c0f15'; ctx.stroke();
-  ctx.font = '700 12px "Courier Prime", "Courier New", monospace';
+  ctx.font = '700 13.5px "Courier Prime", "Courier New", monospace';
   // label above the pin (below it near the top edge), so it does not sit on the route
-  const w = ctx.measureText(text).width + 10, left = Math.max(4, Math.min(cw - w - 4, x - w / 2)), top = below || y < 40 ? y + 12 : y - 32;
-  ctx.fillStyle = 'rgba(12,15,21,.85)'; ctx.fillRect(left, top, w, 20);
-  ctx.fillStyle = '#fff'; ctx.fillText(text, left + 5, top + 14);
+  const w = ctx.measureText(text).width + 10, left = Math.max(4, Math.min(cw - w - 4, x - w / 2)), top = below || y < 40 ? y + 12 : y - 34;
+  ctx.fillStyle = 'rgba(12,15,21,.85)'; ctx.fillRect(left, top, w, 22);
+  ctx.fillStyle = '#fff'; ctx.fillText(text, left + 5, top + 15.5);
 }
 function at(r, f) {   // point at a fraction of the way along a route
   const d = f * r.cum[r.cum.length - 1]; let i = 1; while (i < r.cum.length - 1 && r.cum[i] < d) i++;
@@ -294,7 +294,7 @@ function talk(x, y, now) {   // what she says, above her head
   if (!bubble) return;
   const age = now - bubble.t, alpha = Math.max(0, Math.min(1, age / 150, (3200 - age) / 500));
   if (alpha <= 0) return;
-  ctx.save(); ctx.globalAlpha = alpha; ctx.font = 'italic 13px Georgia, serif';
+  ctx.save(); ctx.globalAlpha = alpha; ctx.font = 'italic 14px Georgia, serif';
   const w = ctx.measureText(bubble.text).width + 16, left = Math.max(4, Math.min(cw - w - 4, x - w / 2)), top = Math.max(4, y - 76);
   ctx.fillStyle = 'rgba(250,246,238,.95)'; ctx.beginPath();
   if (ctx.roundRect) ctx.roundRect(left, top, w, 24, 8); else ctx.rect(left, top, w, 24); ctx.fill();
@@ -319,7 +319,7 @@ function paint(now) {
       ctx.beginPath(); ctx.arc(X(q.x), Y(q.y), 5, 0, 7); ctx.lineWidth = 2; ctx.strokeStyle = '#f4efe6'; ctx.stroke(); }
     her = p;
   }
-  if (start) pin(start.v, start.name, '#fff', !!R && d === 0);
+  if (start) pin(start.v, start.name, '#fff', !!R && d * view.s < 60);   // label under the pin until she is clear of it
   if (end) pin(end.v, end.name, COL.main);
   if (her) { const x = X(her.x), y = Y(her.y); woman(x, y, holding || auto); talk(x, y, now); }
 }

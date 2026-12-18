@@ -18,7 +18,7 @@ A static site (`index.html`, plus the Atlas at `atlas/index.html`): no build ste
 - `js/walk.js` and `js/walk-data.js`: the "Walk home at night" game. The data is a walkable street graph of central Bhopal from OpenStreetMap, made by `python tools/build_walk.py js/walk-data.js EXTRACT.gpkg` (the preset walks are the `walks` list in that script); it loads only when the game comes near the screen. The two routes use road type only: the shortest way, and one where lanes count 3.5 times their length and connecting roads 1.6 times (`COST` in `js/walk.js`). A woman walks the route while the visitor holds the "Hold to walk" button (or lets her walk by herself); where the two routes part she stops and the visitor chooses. What she says on each kind of street is the `SAY` list in `js/walk.js` (main road, connecting road, lane), and she walks faster in lanes.
 - `assets/img/`: photos. Each photo has a full copy (`01.jpg`) and a small one for the page (`01-t.jpg`, at most 640 px).
 
-After changing `style.css` or a script, raise the `?v=8` after its name in `index.html` so browsers fetch the new copy.
+After changing `style.css` or a script, raise the `?v=9` after its name in `index.html` so browsers fetch the new copy.
 
 ## Common edits
 

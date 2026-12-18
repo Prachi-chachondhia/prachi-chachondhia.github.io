@@ -114,7 +114,12 @@ if (band && C && band.querySelector('canvas').getContext) {
   });
   function placePins() { pins.forEach(([b, p]) => { const x = ox + p[0] * s;
     b.style.left = x + 'px'; b.style.top = (oy + p[1] * s) + 'px';
-    b.classList.toggle('flip', (cw < 700 && x > cw / 2) || x > cw - 150); }); }  // label to the left of the dot
+    b.classList.toggle('flip', (cw < 700 && x > cw / 2) || x > cw - 150); b.classList.remove('low'); });  // label to the left of the dot
+    // where two labels would overlap (narrow screens), put the later one under its dot
+    const box = b => { const a = b.querySelector('span').getBoundingClientRect(), d = b.querySelector('i').getBoundingClientRect();   // label and dot
+      return { left: Math.min(a.left, d.left), right: Math.max(a.right, d.right), top: Math.min(a.top, d.top), bottom: Math.max(a.bottom, d.bottom) }; };
+    pins.forEach(([b], j) => { for (let i = 0; i < j; i++) { const a = box(pins[i][0]), c = box(b);
+      if (a.left < c.right + 4 && c.left < a.right + 4 && a.top < c.bottom + 2 && c.top < a.bottom + 2) { b.classList.add('low'); break; } } }); }
   function markPin() { const on = fig && fig.querySelector('.places button[aria-pressed="true"]'); pins.forEach(([b]) => b.classList.toggle('on', !!on && on.dataset.loc === b.dataset.loc)); }
   if (fig) { new MutationObserver(markPin).observe(fig.querySelector('.places'), { attributes: true, subtree: true, attributeFilter: ['aria-pressed'] }); markPin(); }
 

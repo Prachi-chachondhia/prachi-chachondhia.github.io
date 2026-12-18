@@ -12,7 +12,7 @@
 <meta property="og:image" content="assets/img/street/market-night.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <!-- Raise v after changing the stylesheet or a script, so browsers fetch the new copy. -->
-<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/style.css?v=9">
 <script>
   document.documentElement.className = 'js';
   /* The page keeps Bhopal time: night from sunset to sunrise in Bhopal (23.26 N, 77.41 E, IST),
@@ -32,12 +32,12 @@
     if (t === 'dark' || (t !== 'light' && window.BHOPAL().night)) document.documentElement.setAttribute('data-theme', 'dark');
   } catch (e) { if (window.BHOPAL().night) document.documentElement.setAttribute('data-theme', 'dark'); }
 </script>
-<script src="js/site.js?v=8" defer></script>
-<script src="js/street.js?v=8" defer></script>
-<script src="js/photos.js?v=8" defer></script>
-<script src="js/city-data.js?v=8" defer></script>
-<script src="js/city.js?v=8" defer></script>
-<script src="js/walk.js?v=8" defer></script>
+<script src="js/site.js?v=9" defer></script>
+<script src="js/street.js?v=9" defer></script>
+<script src="js/photos.js?v=9" defer></script>
+<script src="js/city-data.js?v=9" defer></script>
+<script src="js/city.js?v=9" defer></script>
+<script src="js/walk.js?v=9" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -147,7 +147,7 @@
   <section class="sec" aria-labelledby="walk">
     <div class="sec-h"><h2 id="walk">Walk home at night</h2><p class="sub">a game on Bhopal&rsquo;s real streets</p></div>
     <div class="sec-b">
-      <div class="walk" id="walkgame" data-src="js/walk-data.js?v=8" hidden>
+      <div class="walk" id="walkgame" data-src="js/walk-data.js?v=9" hidden>
         <div class="walk-map"><canvas aria-label="Map of central Bhopal at night"></canvas><span class="walk-clock" aria-hidden="true">10:00 pm</span></div>
         <div class="walk-panel" aria-live="polite"><p class="w-q">Loading Bhopal&rsquo;s streets&hellip;</p></div>
         <p class="walk-note">The two routes come from OpenStreetMap road types only. Main roads are usually better lit and busier after dark, but not always: this is a game, not safety advice. Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
