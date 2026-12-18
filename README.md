@@ -7,7 +7,7 @@ A static site (`index.html`, plus the Atlas at `atlas/index.html`): no build ste
 ## Files
 
 - `index.html`: the home page. Edit it directly.
-- `atlas/index.html`: the Bhopal Urban Intelligence Atlas, one self-contained file (the reviewed public build). To update it, replace this file with a newer public build.
+- `atlas/index.html`: the Bhopal Urban Intelligence Atlas, one self-contained file (the reviewed public build), with its text raised to a 10 pt minimum for this site: every CSS font size under 13.33 px is 13.5 px, the map labels drawn by the script are 13.5 px, and the facility dots are larger at close zoom so their letters fit. To update it, replace this file with a newer public build and make the same change again.
 - `css/style.css`: colours and layout. The light and night palettes are the two blocks at the top.
 - `js/street.js`: the day/night street at the top. It opens on the safety game ("Would you feel safe?": by day, after dark, then what would make the street feel safer, which points to that cue on the photo); the other tabs are the plain day/night wipe, the cues and the segmentation view. Text, cue dots (`x`, `y` in % of the photo) and model shares are in `PLACES`; the "feel safer" options are in `FIX`.
 - `assets/img/street/`: the three day/night pairs (1600 x 900, faces and number plates blurred by hand) and the model overlays (`-seg.png`). They are frames from the June-July 2024 day/night route surveys, each day frame lined up with its night frame.
