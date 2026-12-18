@@ -379,6 +379,12 @@ body { overflow-x: clip; }
 .w-sim .ic.she { color: #ffc45e; } .w-sim .ic.m { color: #6aaaff; fill: #6aaaff; } .w-sim .ic.f { color: #ff86bb; fill: #ff86bb; }
 .w-sim .ic.l, .w-sim .ic.x { color: #a7adb8; } .w-sim .ic.t { color: #2f7a4a; }
 /* how she feels, as a face on the map */
+.w-tally { gap: 6px 14px; margin-bottom: .9em !important; color: #c9c3b8; }
+.w-tally > span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.w-tally .ic { margin-right: 0; }
+.w-tally .ic + .ic { margin-left: -5px; }
+.walk.is-day .w-tally { color: #5c574f; }
+.w-sim .ic.k { color: #b9c3dc; } .walk.is-day .w-sim .ic.k { color: #4a5470; }
 .walk-mood { position: absolute; right: 12px; top: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px 3px 6px; border-radius: 999px; background: rgba(12, 15, 21, .8); border: 1px solid #39404f; color: #e9e5dc; font: max(10pt, .86em)/1.4 "Courier Prime", "Courier New", Courier, monospace; transition: border-color .4s; pointer-events: none; }
 .walk-mood b { font-weight: 400; color: #a49e93; }
 .walk-mood span { font-weight: 700; }
@@ -457,6 +463,14 @@ body { overflow-x: clip; }
 .rs-pin { display: inline-flex; align-items: center; gap: 6px; padding: 0 9px 0 7px; border-radius: 999px; background: var(--pin-bg); font: 700 max(10pt, .78em)/1.65 "Courier Prime", "Courier New", Courier, monospace; color: var(--fg); white-space: nowrap; }
 .rs-pin::before { content: ""; flex: none; width: 9px; height: 9px; margin-top: -2px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: radial-gradient(circle, var(--bg) 0 1.6px, var(--lamp) 2.1px); }
 .rs-txt { margin: 0; font-size: .92em; line-height: 1.5; color: var(--dim); }
+/* the girl in Pandori and the PhD she led to: matching glowing dots, and a link between them */
+.rs-spark .rs-dot { border-color: var(--lamp); background: var(--lamp); box-shadow: 0 0 0 5px rgba(255, 196, 94, .32), 0 0 14px 4px rgba(255, 196, 94, .35); }
+.rs-link { white-space: nowrap; font-weight: 600; }
+.rs-q { display: block; margin-bottom: 3px; font-style: italic; color: var(--fg); }
+.rs { scroll-margin-top: 90px; }
+.rs:target { animation: rs-flash 2.2s ease-out; border-radius: 8px; }
+@keyframes rs-flash { 0%, 30% { background: rgba(255, 196, 94, .28); box-shadow: 0 0 0 8px rgba(255, 196, 94, .28); } 100% { background: transparent; box-shadow: 0 0 0 8px transparent; } }
+@media (prefers-reduced-motion: reduce) { .rs:target { animation: none; background: rgba(255, 196, 94, .2); } }
 .rs-next .rs-ic { height: 96px; display: flex; justify-content: flex-end; }
 .rs-next .rs-ic svg.rs-scene { width: auto; height: 96px; margin-right: 6%; }
 .rs-next .rs-dot { margin-top: 8px; }

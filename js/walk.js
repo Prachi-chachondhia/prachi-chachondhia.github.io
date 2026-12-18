@@ -90,7 +90,7 @@ let follow = false, st = null, camFrom = null, camT0 = 0;
 let start = null, end = null, R = null, chosen = null, anim = 0;
 // the walk: d = distance along the route (map units), she moves while the button is held (or auto)
 let d = 0, holding = false, auto = false, wanim = 0, last = 0, phase = 0, dir = 1, here = null, bubble = null, said = 0, evi = 0;
-let ambUntil = 0, pauseUntil = 0, lastPause = -1e9, mood = .6, party = null, resTok = 0, vlast = 0, amb = 0, ambLast = 0, onScreen = true;
+let onSheet = false, ambUntil = 0, pauseUntil = 0, lastPause = -1e9, mood = .6, party = null, resTok = 0, vlast = 0, amb = 0, ambLast = 0, onScreen = true;
 const count = {};
 const KIND = ['a main road', 'a connecting road', 'a lane or back street'];
 
@@ -345,6 +345,7 @@ const ICON = {   // small pictures for the key, drawn like the ones on the map
   lamp: '<svg viewBox="0 0 14 20"><circle cx="9" cy="5" r="5" fill="#ffd690" opacity=".45"/><path d="M4 19V4h5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="9" cy="5" r="1.8" fill="#fff3cf"/></svg>',
   dead: '<svg viewBox="0 0 14 20"><path d="M4 19V4h5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="9" cy="5" r="1.8" fill="#2a2e36" stroke="currentColor" stroke-width=".8"/></svg>',
   tree: '<svg viewBox="0 0 14 20"><path d="M7 19v-6" stroke="#8a6a48" stroke-width="1.8"/><circle cx="7" cy="9" r="5.4" fill="currentColor"/><circle cx="5.5" cy="7.6" r="2.2" fill="#ffffff" opacity=".25"/></svg>',
+  dark: '<svg viewBox="0 0 16 20"><path d="M10.5 4.5a6.5 6.5 0 1 0 4 11.6A7.5 7.5 0 0 1 10.5 4.5z" fill="currentColor"/></svg>',
   shop: '<svg viewBox="0 0 16 20"><rect x="2" y="9" width="12" height="9" fill="#5c5348"/><rect x="4" y="11" width="8" height="5" fill="#ffd98a"/><path d="M1 9h14l-1-4H2z" fill="#e4572e"/><path d="M5 5l-.6 4m3.6-4v4m3-4l.6 4" stroke="#fff" stroke-width="1.2"/></svg>'
 };
 function key() {
@@ -370,16 +371,13 @@ function fork() {
     '</div><p class="w-key" aria-hidden="true"><i></i>main road <i></i>connecting road <i></i>lane or back street</p>' + again();
   wire(); paint();
 }
-function tally(r) {
-  const c = { men: 0, mixed: 0, women: 0, dark: 0, park: 0, trees: 0, shop: 0 }, marks = [];
-  r.ev.forEach(e => { if (e.kind in c) c[e.kind]++; if (e.kind === 'mark') marks.push(e.name); });
-  const g = `${c.men} of only men, ${c.mixed} mixed, ${c.women} of only women`;
-  let t = TIME === 'night' ? `In the simulation she passed ${plural(r.lampsD.length, 'streetlight', 'streetlights')}, ${plural(c.dark, 'long dark stretch', 'long dark stretches')} and groups of people: ${g}.`
-    : `In the simulation she passed groups of people: ${g}.`;
-  if (c.shop) t += ` Open shops and stalls: ${c.shop}.`;
-  if (c.park + c.trees) t += ` Trees or a park: ${plural(c.park + c.trees, 'time', 'times')}.`;
-  if (marks.length) t += ` On the way: ${marks.map(esc).join(', ')}.`;
-  return t;
+function tally(r) {   // what she passed, as a row of small pictures and numbers
+  const c = { men: 0, mixed: 0, women: 0, dark: 0, park: 0, trees: 0, shop: 0 };
+  r.ev.forEach(e => { if (e.kind in c) c[e.kind]++; });
+  const chip = (ic, n, label) => `<span><span class="ic ${ic[0]}">${ICON[ic[1]]}</span>${n} ${label}</span>`;
+  return '<p class="w-key w-sim w-tally">' + (TIME === 'night' ? chip(['l', 'lamp'], r.lampsD.length, 'lights') + chip(['k', 'dark'], c.dark, 'dark stretches') : '') +
+    chip(['m', 'man'], c.men, 'men only') + `<span><span class="ic m">${ICON.man}</span><span class="ic f">${ICON.woman}</span>${c.mixed} mixed</span>` + chip(['f', 'woman'], c.women, 'women only') +
+    chip(['t', 'tree'], c.park + c.trees, 'green') + chip(['s', 'shop'], c.shop, 'shops') + '</p>';
 }
 function result() {
   const c = R[chosen], o = R[chosen === 'short' ? 'main' : 'short'], night = TIME === 'night', run = moodRun(c);
@@ -389,24 +387,16 @@ function result() {
     const p = at(c, 1), tok = ++resTok; party = { t0: performance.now(), x: p.x, y: p.y };
     setTimeout(() => { if (tok === resTok) overview(); }, 1600);
   } else overview();
-  let html = `<p class="w-q"><b>She is home: ${km(c.total)}, about ${mins(c.total)} minutes.</b> `;
-  if (c.extra) html += `With ${plural(c.extra.length, 'new streetlight', 'new streetlights')}, she felt at ease for ${run.pct}% of the walk, up from ${c.before}%. Testing a street like this, before anything is built, is what I want to do next.</p>`;
-  else {
-    html += `She felt at ease for ${run.pct}% of the walk. `;
-    if (R.same) html += `This way kept ${pct(c.len[0], c.total)}% of the walk on main roads.</p>`;
-    else if (chosen === 'main') html += night ? `Keeping to main roads added ${Math.round(c.total - o.total)} m, about ${Math.max(1, mins(c.total) - mins(o.total))} more minutes, and kept ${pct(c.len[0], c.total)}% of the walk on roads that usually have more light, open shops and people at this hour.</p>`
-      : `Keeping to main roads added ${Math.round(c.total - o.total)} m, about ${Math.max(1, mins(c.total) - mins(o.total))} more minutes, and more traffic to cross.</p>`;
-    else html += night ? `The shortcut saved about ${Math.max(1, mins(o.total) - mins(c.total))} minutes, with ${km(c.len[2])} on lanes and back streets, the kind of streets that tend to empty out after dark.</p>`
-      : `The shortcut saved about ${Math.max(1, mins(o.total) - mins(c.total))} minutes. By day its lanes have people and open doors, so the minutes are easy to take.</p>`;
-  }
-  html += `<p class="w-roads">${tally(c)}</p>`;
-  if (c.names.length) html += `<p class="w-roads">Along ${c.names.slice(0, 4).map(esc).join(', ')}.</p>`;
-  const dark = c.ev.some(e => e.kind === 'dark');
-  html += (night ? '<p class="w-q">Whether a few minutes are worth a busier road is a choice many women weigh every night. In my research, what makes a street feel safe changes with the hour: after dark it is mostly the light and who else is around. <a href="research.html#startup">Netrica.AI</a> is building routes on this, street by street.</p>'
-    : '<p class="w-q">In my research, what makes a street feel safe changes with the hour: by day the street itself and the traffic count for more; after dark, the light and who else is around. Walk the same streets at night to see the difference.</p>') +
-    '<p class="w-more">' + (night && dark && !c.extra ? '<button type="button" class="w-btn w-light" data-x="light">Light up her way</button>' : '') +
-    (R.same ? '' : '<button type="button" class="w-btn" data-x="other">Walk the other way</button>') +
-    `<button type="button" class="w-btn" data-x="flip">${night ? 'Walk it by day' : 'Walk it at night'}</button><button type="button" class="w-btn" data-x="reset">Another walk</button></p>`;
+  const diff = plural(Math.max(1, Math.abs(mins(c.total) - mins(o.total))), 'minute', 'minutes');
+  let html = `<p class="w-q"><b>Home! ${km(c.total)}, ${mins(c.total)} min.</b> `;
+  if (c.extra) html += `With ${plural(c.extra.length, 'new streetlight', 'new streetlights')}, she felt at ease for <b>${run.pct}%</b> of the way, up from ${c.before}%. Testing streets before they are built: that is what I want to do next.</p>`;
+  else html += `She felt at ease for <b>${run.pct}%</b> of the way.` + (R.same ? '' : chosen === 'main' ? ` The main roads took ${diff} more.` : ` The shortcut saved ${diff}.`) + '</p>';
+  html += tally(c);
+  html += (night ? '<p class="w-q">In my research, after dark it is mostly the light and who else is around that make a street feel safe. <a href="research.html#startup">Netrica.AI</a> builds routes on this.</p>'
+    : '<p class="w-q">In my research, by day the street and its traffic count for more; after dark, the light and who else is around.</p>') +
+    '<p class="w-more">' + (night && c.ev.some(e => e.kind === 'dark') && !c.extra ? '<button type="button" class="w-btn w-light" data-x="light">Light up her way</button>' : '') +
+    (R.same ? '' : '<button type="button" class="w-btn" data-x="other">Other way</button>') +
+    `<button type="button" class="w-btn" data-x="flip">${night ? 'By day' : 'At night'}</button><button type="button" class="w-btn" data-x="reset">New walk</button></p>`;
   panel.innerHTML = html; wire(); paint(); wake();
 }
 function lightUp() {   // new streetlights every 60 m along each dark stretch of her way, then the same walk again
@@ -503,11 +493,11 @@ function street_sheet() {   // the two routes and their surroundings at street l
   const xs = [], ys = []; [R.short, R.main].forEach(r => { for (let j = 0; j < r.pts.length; j += 2) { xs.push(r.pts[j]); ys.push(r.pts[j + 1]); } });
   const m = Math.max(160, Math.max(cw, ch) * .7 / 1.25), b = [Math.min(...xs) - m, Math.min(...ys) - m, Math.max(...xs) + m, Math.max(...ys) + m], bw = b[2] - b[0], bh = b[3] - b[1];
   const sc = Math.min(1.25, 3600 / (dpr * bw), 3600 / (dpr * bh), Math.sqrt(6e6 / (dpr * dpr * bw * bh)));
-  const saved = [view, cw, ch];
+  const saved = [view, cw, ch]; onSheet = true;
   view = { s: sc, ox: -b[0] * sc, oy: -b[1] * sc }; cw = Math.ceil(bw * sc); ch = Math.ceil(bh * sc);
   const c = layer(P().road, true); sim(c.getContext('2d'));
   st = { s: sc, ox: view.ox, oy: view.oy, cv: c, lit: TIME === 'night' ? layer(P().lit, false) : null, r: R };
-  [view, cw, ch] = saved;
+  [view, cw, ch] = saved; onSheet = false;
 }
 function sheet(c, s0, ox0, oy0) {   // draw a canvas made at another view under the current one
   const k = view.s / s0; ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -610,13 +600,20 @@ function glyph(g, kind, x, y) {   // little pictures for the landmarks
   else if (kind === 'mall') { g.rect(x - 4, y - 1.5, 8, 6.5); g.fill(); g.beginPath(); g.arc(x, y - 1.5, 2.4, Math.PI, 0); g.stroke(); }
   else if (kind === 'station') { if (g.roundRect) g.roundRect(x - 4, y - 5.5, 8, 8, 2); else g.rect(x - 4, y - 5.5, 8, 8); g.fill(); g.beginPath(); g.moveTo(x - 3, y + 3); g.lineTo(x - 5, y + 6); g.moveTo(x + 3, y + 3); g.lineTo(x + 5, y + 6); g.stroke(); }
 }
+function reserved() {   // the clock, the night/day switch and the mood face sit over the map: keep landmarks out from under them
+  if (onSheet) return [];
+  const c = cv.getBoundingClientRect(), out = [];
+  [box.querySelector('.walk-top'), moodEl].forEach(el => { if (!el || el.hidden) return; const r = el.getBoundingClientRect();
+    if (r.width) out.push([r.left - c.left - 4, r.top - c.top - 4, r.right - c.left + 4, r.bottom - c.top + 4]); });
+  return out;
+}
 function landmarks(g) {
-  const pal = P(), boxes = [];
+  const pal = P(), boxes = reserved(), res = boxes.slice();
   g.setTransform(dpr, 0, 0, dpr, 0, 0); g.textBaseline = 'middle';
   g.font = 'italic 13.5px Georgia, serif'; g.textAlign = 'center'; g.fillStyle = pal.lake;
   D.lakes.forEach(l => { const x = X(l[0]), y = Y(l[1]); if (x > 40 && x < cw - 40 && y > 10 && y < ch - 10) g.fillText(l[2], x, y); });
   g.textAlign = 'left'; g.font = '600 13.5px system-ui, sans-serif';
-  const seen = D.marks.map(m => [X(m[0]), Y(m[1]), m]).filter(([x, y]) => x > -12 && y > -12 && x < cw + 12 && y < ch + 12);
+  const seen = D.marks.map(m => [X(m[0]), Y(m[1]), m]).filter(([x, y]) => x > -12 && y > -12 && x < cw + 12 && y < ch + 12 && !res.some(o => x + 10 > o[0] && x - 10 < o[2] && y + 10 > o[1] && y - 10 < o[3]));
   seen.forEach(([x, y]) => boxes.push([x - 10, y - 10, x + 10, y + 10]));   // names keep clear of every badge
   g.font = '700 13.5px "Courier Prime", "Courier New", monospace';   // and of the start and home pins with their names
   [start, end].forEach(q => { if (!q) return; const x = X(N[2 * q.v]), y = Y(N[2 * q.v + 1]), w = g.measureText(q.name).width + 10;
