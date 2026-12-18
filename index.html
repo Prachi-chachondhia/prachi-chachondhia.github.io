@@ -12,7 +12,7 @@
 <meta property="og:image" content="assets/img/street/market-night.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <!-- Raise v after changing the stylesheet or a script, so browsers fetch the new copy. -->
-<link rel="stylesheet" href="css/style.css?v=13">
+<link rel="stylesheet" href="css/style.css?v=14">
 <script>
   document.documentElement.className = 'js';
   /* The page keeps Bhopal time: night from sunset to sunrise in Bhopal (23.26 N, 77.41 E, IST),
@@ -32,11 +32,12 @@
     if (t === 'dark' || (t !== 'light' && window.BHOPAL().night)) document.documentElement.setAttribute('data-theme', 'dark');
   } catch (e) { if (window.BHOPAL().night) document.documentElement.setAttribute('data-theme', 'dark'); }
 </script>
-<script src="js/site.js?v=13" defer></script>
-<script src="js/street.js?v=13" defer></script>
-<script src="js/photos.js?v=13" defer></script>
-<script src="js/route.js?v=13" defer></script>
-<script src="js/walk.js?v=13" defer></script>
+<script src="js/site.js?v=14" defer></script>
+<script src="js/street.js?v=14" defer></script>
+<script src="js/photos.js?v=14" defer></script>
+<script src="js/route.js?v=14" defer></script>
+<script src="js/river.js?v=14" defer></script>
+<script src="js/walk.js?v=14" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -65,7 +66,7 @@
       <p class="op-line">How do Bhopal&rsquo;s streets change after dark? <b>Walk her home.</b></p>
       <p class="bhopal-time"></p>
     </div>
-    <div class="walk" id="walkgame" data-src="js/walk-data.js?v=13" hidden>
+    <div class="walk" id="walkgame" data-src="js/walk-data.js?v=14" hidden>
       <div class="walk-map"><canvas aria-label="Map of central Bhopal with the walk"></canvas><div class="walk-top"><span class="walk-clock" aria-hidden="true">10:00 pm</span><span class="walk-when" role="group" aria-label="Time of day"><button type="button" data-t="night" aria-pressed="true">Night</button><button type="button" data-t="day" aria-pressed="false">Day</button></span></div></div>
       <div class="walk-panel" aria-live="polite"><p class="w-q">Loading Bhopal&rsquo;s streets&hellip;</p></div>
       <p class="walk-note">Routes, parks and landmarks come from OpenStreetMap. The people, streetlights and roadside trees are a simulation, placed by road type and time of day to show what she reacts to: they are not survey data, and this is a game, not safety advice. Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
@@ -89,9 +90,23 @@
 
   <div class="secs">
   <section class="sec" aria-labelledby="about">
-    <div class="sec-h"><h2 id="about">About</h2></div>
+    <div class="sec-h"><h2 id="about">About</h2><p class="sub">the river that led me here</p></div>
     <div class="sec-b">
-    <div class="welcome">
+    <div class="river" id="river">
+      <svg class="river-water" aria-hidden="true"><path class="bank"/><path class="water"/><path class="flow"/></svg>
+      <ol class="river-stops">
+        <li class="rs"><span class="rs-ic" aria-hidden="true"><svg viewBox="0 0 84 58"><ellipse class="wash g" cx="23" cy="21" rx="18" ry="14"/><path class="wash s" d="M2 56c18-9 50-9 80 0z"/><path d="M23 52V31m0 5-6-6m6 8 6-5"/><path d="M12 22c-4-9 7-16 13-11 6-5 16 2 12 9 5 4-1 12-7 10-3 4-12 4-14-1-5 0-8-5-4-7z"/><path d="M45 52V36l12-9 12 9v16m-28-13 16-13 16 13M54 52v-8h6v8"/><path d="M3 53h78"/></svg></span><span class="rs-dot" aria-hidden="true"></span><p class="rs-when">Childhood</p><h3 class="rs-where">A rural district</h3><p class="rs-txt">Where a girl could go depended on how far, and at what hour.</p></li>
+        <li class="rs"><span class="rs-ic" aria-hidden="true"><svg viewBox="0 0 84 58"><path class="wash b" d="M44 34V10h9v24zm11 0V4h10v30zm12 0V16h9v18z"/><path d="M44 34V10h9v24m2 0V4h10v30m2 0V16h9v18M47 15h3m-3 6h3m7-11h4m-4 7h4m-4 7h4"/><rect x="6" y="28" width="42" height="17" rx="3"/><path d="M6 36h42M13 28v8m8-8v8m8-8v8m8-8v8"/><circle cx="15" cy="47" r="3"/><circle cx="39" cy="47" r="3"/><path d="M3 53h78"/></svg></span><span class="rs-dot" aria-hidden="true"></span><p class="rs-when">Age 14</p><h3 class="rs-where">To the city</h3><p class="rs-txt">The boundaries began to loosen. I kept finding stories: in novels, photographs and songs.</p></li>
+        <li class="rs"><span class="rs-ic" aria-hidden="true"><svg viewBox="0 0 84 58"><path class="wash s" d="M15 52V31h54v21z"/><path d="M15 52V31h54v21M11 32l31-15 31 15M42 17V3h11l-3 3.5 3 3.5H42M37 52V41h10v11M21 37h8v6h-8zm34 0h8v6h-8z"/><path d="M3 53h78"/></svg></span><span class="rs-dot" aria-hidden="true"></span><p class="rs-when">Years later</p><h3 class="rs-where">My grandfather&rsquo;s village school</h3><p class="rs-txt">A girl told me, &ldquo;You are lucky to live in a city.&rdquo; Her remark stayed with me.</p></li>
+        <li class="rs"><span class="rs-ic" aria-hidden="true"><svg viewBox="0 0 84 58"><path class="wash g" d="M4 52c4-12 10-18 14-20 3 6 3 14 0 20zm18 0c2-10 7-16 11-18 2 6 2 13-1 18z"/><path d="M11 53V34m0 8c-5-3-8-8-8-12 5 1 8 6 8 12m0-6c3-5 7-8 11-8-1 5-5 8-11 8m16 14V36m0 8c4-3 6-7 6-11-4 1-6 5-6 11"/><g transform="rotate(-28 60 20)"><rect x="55" y="15" width="10" height="10" rx="1"/><path d="M55 20H41m24 0h14M41 15h12v10H41zm26 0h12v10H67zM47 15v10m26-10v10"/></g><path d="M50 40c4 3 9 3 13 0m-17 5c7 5 15 5 21 0"/></svg></span><span class="rs-dot" aria-hidden="true"></span><p class="rs-when">2018 &ndash; 2020</p><h3 class="rs-where">Anand, with <span class="nw">SAC-ISRO</span></h3><p class="rs-txt">Remote sensing and AI: crop spectral libraries, and a supply-chain decision tool.</p></li>
+        <li class="rs"><span class="rs-ic" aria-hidden="true"><svg viewBox="0 0 84 58"><path class="wash b" d="M12 15h34v22H12z"/><rect x="10" y="13" width="38" height="26" rx="2"/><path d="M4 46h50l-5-7H9zM29 20v12m-6-6h12"/><path d="M60 8v11a8 8 0 0 0 16 0V8m-8 19v10a8 8 0 0 1-8 8h-1"/><circle cx="55" cy="45" r="3.5"/></svg></span><span class="rs-dot" aria-hidden="true"></span><p class="rs-when">2022 &ndash; 2023</p><h3 class="rs-where">Bengaluru</h3><p class="rs-txt">AI Scientist at iAssist Innovation Labs, building medical data systems.</p></li>
+        <li class="rs"><span class="rs-ic" aria-hidden="true"><svg viewBox="0 0 84 58"><path class="wash s" d="M20 20h44a7 7 0 0 1 7 7v9a7 7 0 0 1-7 7H50l-4-6h-8l-4 6H20a7 7 0 0 1-7-7v-9a7 7 0 0 1 7-7z"/><path d="M20 20h44a7 7 0 0 1 7 7v9a7 7 0 0 1-7 7H50l-4-6h-8l-4 6H20a7 7 0 0 1-7-7v-9a7 7 0 0 1 7-7zm-7 11H5m66 0h8M24 14c5-6 31-6 36 0"/><path d="M74 12l4-4m-1 9 5-1"/></svg></span><span class="rs-dot" aria-hidden="true"></span><p class="rs-when">2023 &ndash; present</p><h3 class="rs-where">IISER Bhopal</h3><p class="rs-txt">PhD at the <a href="https://sites.google.com/iiserb.ac.in/geoai?usp=sharing">GeoAI4Cities Lab</a>: Bhopal&rsquo;s streets by day and after dark, and VR headsets taken into neighbourhoods.</p></li>
+        <li class="rs"><span class="rs-ic" aria-hidden="true"><svg viewBox="0 0 84 58"><path class="wash g" d="M4 52c10-8 28-8 40 0z"/><path d="M6 52V32h10v20m3 0V20h12v32m3 0V28h10v24M9 37h4m-4 6h4m9-17h6m-6 7h6m-6 7h6m9-5h4m-4 6h4"/><path class="rt" d="M48 50c8-2 6-12 14-14s8-9 8-14"/><path d="M70 23c-3-4-6-7-6-10a6 6 0 0 1 12 0c0 3-3 6-6 10z"/><circle cx="70" cy="13" r="2"/><path d="M3 53h78"/></svg></span><span class="rs-dot" aria-hidden="true"></span><p class="rs-when">2025 &ndash; present</p><h3 class="rs-where"><a href="#startup">Netrica.AI</a></h3><p class="rs-txt">Co-founded with a labmate, to turn street measurements into tools for planners.</p></li>
+        <li class="rs rs-next"><span class="rs-ic" aria-hidden="true"><svg class="rs-scene" viewBox="0 0 270 116"><path class="wash a" d="M171 24 136 104h74z"/><path class="wash g" d="M14 54c-8-14 6-28 18-22 10-10 28 0 22 14 8 8-2 20-12 16-6 8-24 6-28-8z"/><path class="wash s" d="M206 104V46l22-6 22 6v58z"/><path d="M34 104V64m0 10-8-7m8 11 9-8"/><path d="M14 54c-8-14 6-28 18-22 10-10 28 0 22 14 8 8-2 20-12 16-6 8-24 6-28-8z"/><path d="M70 92h42m-38 0v12m34-12v12M70 86h42"/><path d="M168 104V22c0-6 4-10 10-10h8m-3 0a6 6 0 0 1 0 8h-9"/><path d="M206 104V46l22-6 22 6v58m-44-38h44M214 66v-8h28v8m-26 38V78h12v26m6-26h10v12h-10z"/><path d="M200 66h56l-4-9h-48z"/><path d="M4 105h262"/><path class="lane" d="M120 112h30m20 0h30m20 0h30"/></svg></span><span class="rs-dot" aria-hidden="true"></span><p class="rs-when">Next</p><h3 class="rs-where">Testing better streets before they are built</h3><p class="rs-txt">Streetlights, active shopfronts and wider footpaths, tried out before construction. I am looking for a research environment to take this further.</p></li>
+      </ol>
+    </div>
+    <details class="welcome story-more">
+      <summary>Read the whole story</summary>
       <div class="story">
         <p>In a rural district, what a girl can do is often shaped by how far she can travel and at what hour. I grew up in such a district and left for a city at fourteen, where those boundaries began to loosen. I carried with me a habit of finding stories everywhere: in novels, photographs that hold a moment a second longer, and songs that make quiet days feel full.</p>
         <p>Years later, I returned to the school my grandfather had built in our village. One girl told me I was lucky to live in a city. Her remark stayed with me. I realised that living in a city does not necessarily mean having the freedom to move through it. That freedom is shaped, in part, by the streets themselves and how they change after dark.</p>
@@ -100,9 +115,9 @@
         <p>This work taught me that a street is not a fixed environment. Its lighting, visibility, greenery, pedestrian activity, traffic and sound change throughout the day, shaping how people experience it. I now study these day–night variations and, with a labmate, co-founded <a href="#startup">Netrica.AI</a> to translate urban measurements into tools for planners.</p>
         <p>My next ambition is to move from measuring existing streets to testing better ones. I want to explore how perceived safety can inform design before construction, allowing interventions such as streetlights, active shopfronts and wider footpaths to be evaluated before they are built.</p>
         <p>I began this journey by listening to a girl describe the limits of her world. I now want to build tools that help us understand and change the environments that create those limits. I am looking for a research environment where I can take this work further.</p>
-        <p class="cv">Outside research: photography, music, and watching how a city breathes. More in my <a href="https://drive.google.com/file/d/1UV635CsdXfXf1pB-7bGYML4MrY740puI/view?usp=drive_link">CV</a>.</p>
       </div>
-    </div>
+    </details>
+    <p class="cv river-cv">Outside research: photography, music, and watching how a city breathes. More in my <a href="https://drive.google.com/file/d/1UV635CsdXfXf1pB-7bGYML4MrY740puI/view?usp=drive_link">CV</a>.</p>
     </div>
   </section>
 
