@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experience · Prachi Chachondhia</title>
+<meta name="claude:search" content="The experience page of a PhD researcher in urban GeoAI: research and industry roles, education and skills, in a timeline. Map-and-paper look with a sodium-lamp amber accent.">
+<meta name="description" content="Experience, education and skills of Prachi Chachondhia, PhD researcher at IISER Bhopal.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Experience · Prachi Chachondhia">
+<meta property="og:description" content="Experience, education and skills of Prachi Chachondhia, PhD researcher at IISER Bhopal.">
+<meta property="og:url" content="https://prachi-chachondhia.github.io/experience.html">
+<meta property="og:image" content="https://prachi-chachondhia.github.io/assets/img/street/market-night.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- Raise v after changing the stylesheet or a script, so browsers fetch the new copy. -->
+<link rel="stylesheet" href="css/style.css?v=16">
+<script>
+  document.documentElement.className = 'js';
+  /* The page keeps Bhopal time: night from sunset to sunrise in Bhopal (23.26 N, 77.41 E, IST),
+     unless the visitor has picked day or night with the switch in the menu. Sun times: NOAA approximation. */
+  window.BHOPAL = function (now) {
+    var r = Math.PI / 180, lat = 23.26, lon = 77.41, ist = new Date((now || new Date()).getTime() + 330 * 6e4);
+    var doy = Math.floor((Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate()) - Date.UTC(ist.getUTCFullYear(), 0, 0)) / 864e5);
+    var g = 2 * Math.PI / 365 * (doy - .5);
+    var eq = 229.18 * (.000075 + .001868 * Math.cos(g) - .032077 * Math.sin(g) - .014615 * Math.cos(2 * g) - .040849 * Math.sin(2 * g));
+    var de = .006918 - .399912 * Math.cos(g) + .070257 * Math.sin(g) - .006758 * Math.cos(2 * g) + .000907 * Math.sin(2 * g) - .002697 * Math.cos(3 * g) + .00148 * Math.sin(3 * g);
+    var ha = Math.acos(Math.cos(90.833 * r) / (Math.cos(lat * r) * Math.cos(de)) - Math.tan(lat * r) * Math.tan(de)) / r;
+    var rise = 720 - 4 * (lon + ha) - eq + 330, set = 720 - 4 * (lon - ha) - eq + 330, m = ist.getUTCHours() * 60 + ist.getUTCMinutes();
+    return { min: m, rise: rise, set: set, night: m < rise || m >= set };
+  };
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || (t !== 'light' && window.BHOPAL().night)) document.documentElement.setAttribute('data-theme', 'dark');
+  } catch (e) { if (window.BHOPAL().night) document.documentElement.setAttribute('data-theme', 'dark'); }
+</script>
+<script src="js/site.js?v=16" defer></script>
+<script src="js/route.js?v=16" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page" id="top">
+
+  <header class="top">
+    <a class="name" href="./">Prachi Chachondhia</a>
+    <nav aria-label="Pages">
+      <a href="./">Home</a>
+      <a href="research.html">Research</a>
+      <a href="experience.html" aria-current="page">Experience</a>
+      <a href="stories.html">Stories</a>
+      <a href="https://drive.google.com/file/d/1UV635CsdXfXf1pB-7bGYML4MrY740puI/view?usp=drive_link">CV</a>
+      <button type="button" class="textlink" id="theme" aria-pressed="false" hidden>Night</button>
+    </nav>
+    <div class="route" aria-hidden="true" hidden></div>
+  </header>
+
+  <main id="main">
+  <header class="page-head">
+    <h1>Experience</h1>
+    <p>Where I have worked and studied, and the tools I use.</p>
+  </header>
+
+<div class="secs">
+  <section class="sec" aria-labelledby="experience">
+    <div class="sec-h"><h2 id="experience">Experience</h2></div>
+    <div class="sec-b">
+    <ul class="rows">
+      <li>
+        <span class="when">2023 &ndash; present</span>
+        <div>
+          <p><b>PhD researcher</b>, <a href="https://sites.google.com/iiserb.ac.in/geoai?usp=sharing">GeoAI4Cities Lab</a>, IISER Bhopal</p>
+          <ul>
+            <li>Women&rsquo;s perception of safety in urban environments, studied with geospatial, visual and AI-based methods.</li>
+            <li>How pedestrian, traffic, visual and acoustic characteristics of streets change over the day.</li>
+            <li>I coordinate the lab&rsquo;s weekly research discussions and mentor students.</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <span class="when">Jun 2022 &ndash; Jul 2023</span>
+        <div>
+          <p><b>AI Scientist</b>, iAssist Innovation Labs, Bengaluru</p>
+          <p>Medical data extraction for ICICI Lombard, delivering structured and unstructured healthcare datasets. Worked with development teams and the client on production-ready data, handled production issues and customer-focused research under tight timelines, and mentored interns.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">Feb 2018 &ndash; Jun 2020</span>
+        <div>
+          <p><b>Junior Research Fellow</b>, Anand Agricultural University, Anand, with SAC-ISRO</p>
+          <p><i>Spectral library and spectral sensitivity analysis for multiple crops and growth stages.</i> Collected hyperspectral field data, documented acquisition protocols, implemented time-series analysis in Python, ran PROSAIL-based band sensitivity analysis, developed growth-stage prediction algorithms, and built a photo library of crops through their phenological stages.</p>
+          <p><i>Decision support system for supply-chain logistics</i>, built with the Space Applications Centre, Ahmedabad for the Ministry of Food Processing Industries. Wrote a Python tool that routes milk procurement to the nearest cooling centre by the most efficient path, did field analysis of infrastructure and service gaps in Rajasthan, and delivered policy proposals to the Ministry.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">Jul 2015 &ndash; Apr 2016</span>
+        <div>
+          <p><b>Intern</b>, Indian Institute of Remote Sensing (ISRO), Dehradun</p>
+          <p>Built a central archive for ground-truth data collection, including collecting and managing the satellite data behind it.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">Jun &ndash; Jul 2013</span>
+        <div>
+          <p><b>Trainee</b>, Bharat Heavy Electricals Limited (BHEL), Jhansi</p>
+          <p>An asset management system for electrical systems; first experience of working inside a large organisation.</p>
+        </div>
+      </li>
+    </ul>
+
+    <h3 id="teaching">Teaching assistant, IISER Bhopal</h3>
+    <ul class="rows">
+      <li><span class="when">2024, 2025</span><div><p>Artificial Intelligence (Jan&ndash;Apr)</p></div></li>
+      <li><span class="when">2024, 2025</span><div><p>Cloud Computing (Aug&ndash;Nov)</p></div></li>
+      <li><span class="when">2026</span><div><p>Data Structures (Jan&ndash;Apr)</p></div></li>
+      <li><span class="when">2026</span><div><p>Applied Accelerated AI (from Aug)</p></div></li>
+    </ul>
+    <p class="dim">Tutorials, assignment evaluation, mentoring and academic support.</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="education">
+    <div class="sec-h"><h2 id="education">Education</h2></div>
+    <div class="sec-b">
+    <ul class="rows">
+      <li>
+        <span class="when">2023 &ndash; present</span>
+        <div class="school">
+          <div>
+            <p><b>PhD</b>, <a href="https://dse.iiserb.ac.in/">Data Science and Engineering</a> (GeoAI4Cities Lab)</p>
+            <p><a href="https://www.iiserb.ac.in/">Indian Institute of Science Education and Research (IISER) Bhopal</a></p>
+          </div>
+          <img src="assets/img/edu/iiserb.jpg" width="1600" height="653" loading="lazy" alt="The IISER Bhopal gate at night">
+        </div>
+      </li>
+      <li>
+        <span class="when">2015 &ndash; 2017</span>
+        <div class="school">
+          <div>
+            <p><b>M.Tech.</b>, <a href="http://www.banasthali.org/banasthali/wcms/en/home/lower-menu/faculties/maths-app-comp-tech/computer_science/index.html">Computer Science</a></p>
+            <p><a href="http://www.banasthali.org/banasthali/wcms/en/home/">Banasthali Vidyapith</a></p>
+            <p class="dim">Geographic information systems, advanced algorithms, soft computing.</p>
+          </div>
+          <img src="assets/img/edu/banasthali.jpg" width="800" height="599" loading="lazy" alt="The Banasthali Vidyapith gate at sunset">
+        </div>
+      </li>
+      <li>
+        <span class="when">2010 &ndash; 2014</span>
+        <div class="school">
+          <div>
+            <p><b>B.E.</b>, Computer Science</p>
+            <p><a href="https://www.rgpv.ac.in/">Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV)</a>, Bhopal</p>
+          </div>
+          <img src="assets/img/edu/rgpv.jpg" width="800" height="400" loading="lazy" alt="The RGPV gate">
+        </div>
+      </li>
+    </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="skills">
+    <div class="sec-h"><h2 id="skills">What I work with</h2></div>
+    <div class="sec-b">
+    <div class="skills">
+      <div><h3>Research and AI</h3><ul>
+        <li>Machine learning and deep learning, from model design to implementation</li>
+        <li>GeoAI and spatial analytics</li>
+        <li>Statistical modelling</li>
+        <li>Street-level imagery, 360&deg; video and VR surveys</li>
+      </ul></div>
+      <div><h3>Tools</h3><ul>
+        <li>Python, for algorithms and pipelines</li>
+        <li>QGIS, ArcGIS, Google Earth Engine</li>
+        <li>Research-to-production: internal tools and services</li>
+      </ul></div>
+      <div><h3>Data and process</h3><ul>
+        <li>Data quality: cleaning, preparation, constraint review</li>
+        <li>Technical documentation and white papers</li>
+        <li>Research ethics and privacy</li>
+      </ul></div>
+      <div><h3>Working with people</h3><ul>
+        <li>Startup and product development</li>
+        <li>Research and grant writing</li>
+        <li>Fieldwork with communities; mentoring students</li>
+        <li>English and Hindi</li>
+      </ul></div>
+    </div>
+    </div>
+  </section>
+  </div>
+  <nav class="pager" aria-label="Next page"><a href="stories.html">Next: Stories <span aria-hidden="true">&rarr;</span></a></nav>
+  </main>
+
+  <footer class="foot">
+    <p>Write to me at <a href="mailto:prachi23@iiserb.ac.in">prachi23@iiserb.ac.in</a>.</p>
+    <p>Street photographs are frames from my own day-and-night route surveys of Bhopal (2024); faces and number plates are blurred.</p>
+    <p>&copy; 2026 Prachi Chachondhia. Last updated December 2026.</p>
+  </footer>
+</div>
+
+<dialog id="lightbox" aria-label="Photo viewer">
+  <div class="lb-stage">
+    <img alt="">
+    <p class="lb-cap"></p>
+  </div>
+  <button type="button" class="lb-btn lb-prev" aria-label="Previous photo">&#8249;</button>
+  <button type="button" class="lb-btn lb-next" aria-label="Next photo">&#8250;</button>
+  <button type="button" class="lb-btn lb-close" aria-label="Close">&times;</button>
+</dialog>
+</body>
+</html>

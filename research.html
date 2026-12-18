@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research · Prachi Chachondhia</title>
+<meta name="claude:search" content="The research page of a PhD researcher on women's safety in Bhopal's streets: a game with real day and night street photographs asking whether you would feel safe, the Bhopal Urban Intelligence Atlas, her startup Netrica.AI, and her papers. Map-and-paper look with a sodium-lamp amber accent, a transit-line progress bar under the menu.">
+<meta name="description" content="Research by Prachi Chachondhia: Bhopal's streets by day and at night, the Bhopal Urban Intelligence Atlas, Netrica.AI, and papers.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Research · Prachi Chachondhia">
+<meta property="og:description" content="Research by Prachi Chachondhia: Bhopal's streets by day and at night, the Bhopal Urban Intelligence Atlas, Netrica.AI, and papers.">
+<meta property="og:url" content="https://prachi-chachondhia.github.io/research.html">
+<meta property="og:image" content="https://prachi-chachondhia.github.io/assets/img/street/market-night.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- Raise v after changing the stylesheet or a script, so browsers fetch the new copy. -->
+<link rel="stylesheet" href="css/style.css?v=16">
+<script>
+  document.documentElement.className = 'js';
+  /* The page keeps Bhopal time: night from sunset to sunrise in Bhopal (23.26 N, 77.41 E, IST),
+     unless the visitor has picked day or night with the switch in the menu. Sun times: NOAA approximation. */
+  window.BHOPAL = function (now) {
+    var r = Math.PI / 180, lat = 23.26, lon = 77.41, ist = new Date((now || new Date()).getTime() + 330 * 6e4);
+    var doy = Math.floor((Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate()) - Date.UTC(ist.getUTCFullYear(), 0, 0)) / 864e5);
+    var g = 2 * Math.PI / 365 * (doy - .5);
+    var eq = 229.18 * (.000075 + .001868 * Math.cos(g) - .032077 * Math.sin(g) - .014615 * Math.cos(2 * g) - .040849 * Math.sin(2 * g));
+    var de = .006918 - .399912 * Math.cos(g) + .070257 * Math.sin(g) - .006758 * Math.cos(2 * g) + .000907 * Math.sin(2 * g) - .002697 * Math.cos(3 * g) + .00148 * Math.sin(3 * g);
+    var ha = Math.acos(Math.cos(90.833 * r) / (Math.cos(lat * r) * Math.cos(de)) - Math.tan(lat * r) * Math.tan(de)) / r;
+    var rise = 720 - 4 * (lon + ha) - eq + 330, set = 720 - 4 * (lon - ha) - eq + 330, m = ist.getUTCHours() * 60 + ist.getUTCMinutes();
+    return { min: m, rise: rise, set: set, night: m < rise || m >= set };
+  };
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || (t !== 'light' && window.BHOPAL().night)) document.documentElement.setAttribute('data-theme', 'dark');
+  } catch (e) { if (window.BHOPAL().night) document.documentElement.setAttribute('data-theme', 'dark'); }
+</script>
+<script src="js/site.js?v=16" defer></script>
+<script src="js/route.js?v=16" defer></script>
+<script src="js/street.js?v=16" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page" id="top">
+
+  <header class="top">
+    <a class="name" href="./">Prachi Chachondhia</a>
+    <nav aria-label="Pages">
+      <a href="./">Home</a>
+      <a href="research.html" aria-current="page">Research</a>
+      <a href="experience.html">Experience</a>
+      <a href="stories.html">Stories</a>
+      <a href="https://drive.google.com/file/d/1UV635CsdXfXf1pB-7bGYML4MrY740puI/view?usp=drive_link">CV</a>
+      <button type="button" class="textlink" id="theme" aria-pressed="false" hidden>Night</button>
+    </nav>
+    <div class="route" aria-hidden="true" hidden></div>
+  </header>
+
+  <main id="main">
+  <header class="page-head">
+    <h1>Research</h1>
+    <p>How a street changes from day to night, and the tools I build to see it.</p>
+  </header>
+
+<div class="secs">
+  <section class="sec" aria-labelledby="daynight">
+    <div class="sec-h"><h2 id="daynight">Day and night</h2><p class="sub">would you feel safe on these streets?</p></div>
+    <div class="sec-b">
+      <figure id="street" class="street" data-mode="quiz" data-loc="market" data-p="0">
+        <div class="stage">
+          <img class="ph day" src="assets/img/street/market-day.jpg" width="1600" height="900" alt="A market street in Bairagarh by day: shop signs, goods out on the footpath, scooters parked and a couple riding down the middle of the road.">
+          <img class="ph night" src="assets/img/street/market-night.jpg" width="1600" height="900" alt="The same street after dark: most shutters down, one glaring street lamp, a food stall still lit on the right.">
+          <img class="sg day" src="assets/img/street/market-day-seg.png" width="1200" height="675" alt="">
+          <img class="sg night" src="assets/img/street/market-night-seg.png" width="1200" height="675" alt="">
+          <span class="tag tnight">Night</span><span class="tag tday">Day</span>
+          <div class="divider" aria-hidden="true"><span></span></div>
+          <div class="spots"></div>
+        </div>
+        <div class="street-tabs" role="tablist" aria-label="How to read the street">
+          <button type="button" role="tab" aria-selected="true" data-mode="quiz">Would you feel safe?</button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-mode="photo">Day and night</button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-mode="cues">What I look for</button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-mode="model">What a model sees</button>
+        </div>
+        <label class="wipe"><span>Day</span><input type="range" min="0" max="100" step="1" value="50" aria-label="How much of the street is shown at night"><span>Night</span></label>
+        <div class="places" role="group" aria-label="Choose a street">
+          <button type="button" data-loc="market" aria-pressed="true">Market street</button>
+          <button type="button" data-loc="trees" aria-pressed="false">Tree-lined road</button>
+          <button type="button" data-loc="flyover" aria-pressed="false">Under a flyover</button>
+        </div>
+        <div class="quiz" aria-live="polite"></div>
+        <div class="legend" aria-hidden="true"></div>
+        <div class="cue-list" role="group" aria-label="Cues in this street"></div>
+        <figcaption>
+          <p class="street-text">The same place in Bhopal, filmed by day and again after dark on my route surveys. Faces and number plates are blurred.</p>
+          <p class="street-note" aria-live="polite"></p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="projects">
+    <div class="sec-h"><h2 id="projects">Projects</h2></div>
+    <div class="sec-b">
+    <a class="feature" href="atlas/index.html">
+      <img src="assets/img/projects/atlas-card.jpg" width="640" height="480" loading="lazy" alt="A land-cover map of Bhopal: built-up areas in orange around the blue lakes, trees in green, farmland in ochre">
+      <span class="body"><span class="badge">Design preview</span>
+        <span class="h3">Bhopal Urban Intelligence Atlas</span>
+        <span class="p">One searchable map of what is already known about Bhopal&rsquo;s streets and neighbourhoods: land cover, roads, water, green space, transit stops and public facilities across a 1,387 km&sup2; study area, each layer with its source and date. Search for a place and see what the map knows about it.</span>
+        <span class="go">Open the Atlas &rarr;</span></span>
+    </a>
+    <p class="soon">More projects will appear here as the papers come out.</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="startup">
+    <div class="sec-h"><h2 id="startup">Startup</h2></div>
+    <div class="sec-b">
+    <div class="startup">
+      <a class="su-img" href="https://netrica.co.in/"><img src="assets/img/projects/netrica-card.jpg" width="640" height="480" loading="lazy" alt="The Netrica.AI website: AI that reads the city, street by street"></a>
+      <div>
+        <h3><a href="https://netrica.co.in/">Netrica.AI</a> <span class="badge live">Pre-launch &middot; patent filed</span></h3>
+        <p class="role">Co-founder and director, 2025 &ndash; present</p>
+        <p>A pre-launch company, started with a PhD labmate, that builds vision models to score streets for safety, accessibility and liveliness and to route people accordingly. I lead research on perception-based safety mapping, context-aware navigation and urban analytics, and turn research ideas into product.</p>
+        <ul class="su-facts">
+          <li>Patent filed in India (2025)</li>
+          <li>Incubated at AIC IISER Pune and IICE, IISER Bhopal</li>
+        </ul>
+        <p><a href="https://netrica.co.in/">netrica.co.in &rarr;</a></p>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="papers">
+    <div class="sec-h"><h2 id="papers">Papers</h2></div>
+    <div class="sec-b">
+    <ul class="pubs">
+      <li class="pub"><img src="assets/img/papers/twin.jpg" width="340" height="256" loading="lazy" alt=""><div>
+        <p class="t">Urban Digital Twin for Perception-Based Safety Analysis</p>
+        <p><i>IEEE International Geoscience and Remote Sensing Symposium (IGARSS) 2025</i>, Brisbane <span class="status">accepted abstract</span></p>
+        <p><a href="https://drive.google.com/file/d/1Wre5T4dc2Q3hMUprz0d4pplxgeq5UGbs/view?usp=drive_link">PDF</a></p>
+      </div></li>
+      <li class="pub"><img src="assets/img/papers/green.jpg" width="340" height="256" loading="lazy" alt=""><div>
+        <p class="t">Street Greenery Mapping for Dense Urban Regions Using Street View Imagery and Deep Learning</p>
+        <p><i>IEEE International Geoscience and Remote Sensing Symposium (IGARSS) 2025</i>, Brisbane <span class="status">accepted abstract</span></p>
+        <p><a href="https://drive.google.com/file/d/1YHFKb5WEZK7ppkKK0vgyyTP1zO3rHyCL/view?usp=drive_link">PDF</a></p>
+      </div></li>
+      <li class="pub"><img src="assets/img/papers/wetland.jpg" width="340" height="256" loading="lazy" alt=""><div>
+        <p class="t">Quantifying Wetland Loss in Bhopal Amidst Urban Sprawl: A Machine Learning Approach Using Multispectral Imagery</p>
+        <p><b>Prachi Chachondhia</b></p>
+        <p>In <i>Calibrating Urban Livability in the Global South</i>, pp. 510&ndash;520, 2024 (book chapter)</p>
+        <p><a href="https://doi.org/10.9734/bpi/mono/978-81-971889-1-6/CH38">DOI</a></p>
+      </div></li>
+      <li class="pub"><img src="assets/img/papers/lulc.jpg" width="340" height="256" loading="lazy" alt=""><div>
+        <p class="t">Performance evaluation of machine learning algorithms using optical and microwave data for LULC classification</p>
+        <p><b>Prachi Chachondhia</b>, Achala Shakya, Gaurav Kumar</p>
+        <p><i>Remote Sensing Applications: Society and Environment</i>, vol. 23, 100599, 2021</p>
+        <p><a href="https://doi.org/10.1016/j.rsase.2021.100599">DOI</a></p>
+      </div></li>
+    </ul>
+    </div>
+  </section>
+  </div>
+  <nav class="pager" aria-label="Next page"><a href="experience.html">Next: Experience <span aria-hidden="true">&rarr;</span></a></nav>
+  </main>
+
+  <footer class="foot">
+    <p>Write to me at <a href="mailto:prachi23@iiserb.ac.in">prachi23@iiserb.ac.in</a>.</p>
+    <p>Street photographs are frames from my own day-and-night route surveys of Bhopal (2024); faces and number plates are blurred.</p>
+    <p>&copy; 2026 Prachi Chachondhia. Last updated December 2026.</p>
+  </footer>
+</div>
+
+<dialog id="lightbox" aria-label="Photo viewer">
+  <div class="lb-stage">
+    <img alt="">
+    <p class="lb-cap"></p>
+  </div>
+  <button type="button" class="lb-btn lb-prev" aria-label="Previous photo">&#8249;</button>
+  <button type="button" class="lb-btn lb-next" aria-label="Next photo">&#8250;</button>
+  <button type="button" class="lb-btn lb-close" aria-label="Close">&times;</button>
+</dialog>
+</body>
+</html>

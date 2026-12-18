@@ -1,14 +1,13 @@
-/* The route line: the menu's bottom edge is a transit line with a stop per section and a
-   marker that rides along as you scroll. */
+/* The route line: the menu's bottom edge is a transit line with a stop for each section of this
+   page and a marker that rides along as you scroll. */
 (function () {
 'use strict';
-/* ---------- the route line under the menu ---------- */
 const top = document.querySelector('.top'), line = document.querySelector('.route');
-if (top && line) {
-  const links = Array.from(top.querySelectorAll('nav a[href^="#"]'));
-  // measure whole sections: the titles are sticky, so their own position does not say where a section is
-  const secs = links.map(a => { const h = document.querySelector(a.getAttribute('href')); return h && (h.closest('.sec') || h); }).filter(Boolean);
-  const stops = secs.map((sec, i) => { const b = document.createElement('a'); b.href = links[i].getAttribute('href'); b.tabIndex = -1; b.title = links[i].textContent; line.appendChild(b); return b; });
+// measure whole sections: the titles are sticky, so their own position does not say where a section is
+const heads = Array.from(document.querySelectorAll('.sec .sec-h h2[id]'));
+if (top && line && heads.length > 1) {
+  const secs = heads.map(h => h.closest('.sec'));
+  const stops = heads.map(h => { const b = document.createElement('a'); b.href = '#' + h.id; b.tabIndex = -1; b.title = h.textContent; line.appendChild(b); return b; });
   const me = document.createElement('span'); me.className = 'me'; line.appendChild(me);
   let pos = [];
   function measure() {
@@ -24,7 +23,6 @@ if (top && line) {
     secs.forEach((sec, i) => { if (sec.getBoundingClientRect().top <= edge) cur = i; });
     if (f > .995) cur = secs.length - 1;
     stops.forEach((b, i) => b.classList.toggle('past', i <= cur));
-    links.forEach((a, i) => { if (i === cur) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
   }
   addEventListener('scroll', tick, { passive: true });
   const ro2 = new ResizeObserver(measure); ro2.observe(document.body);

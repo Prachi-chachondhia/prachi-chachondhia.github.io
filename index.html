@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prachi Chachondhia</title>
-<meta name="claude:search" content="A personal academic homepage for a PhD researcher who studies women's safety on Bhopal's streets by day and after dark. It opens with a game on Bhopal's real street map, by night or by day: a woman walks home past simulated groups of people, streetlights and trees, thinking out loud, and the visitor chooses between a shortcut through lanes and the main roads; Bhopal landmarks mark the map. The page keeps Bhopal time and turns to night after sunset there. Then her introduction, her story, real day and night street photographs with a safety question, the Atlas, her startup, papers, news, lab photos and travel photographs, with a transit-line progress bar under the menu. Map-and-paper look with a sodium-lamp amber accent.">
+<meta name="claude:search" content="The home page of a PhD researcher who studies women's safety on Bhopal's streets by day and after dark. It opens with a game on Bhopal's real street map, by night or by day: a woman walks home past simulated groups of people, streetlights and trees, thinking out loud, and the visitor chooses between a shortcut through lanes and the main roads; Bhopal landmarks mark the map. Then her square photo and introduction, her story as a river of illustrated stops with a city pin for each, and news. The page keeps Bhopal time and turns to night after sunset there. Other pages: Research, Experience, Stories. Map-and-paper look with a sodium-lamp amber accent.">
 <meta name="description" content="Prachi Chachondhia, PhD researcher at the GeoAI4Cities Lab, IISER Bhopal, and co-founder of Netrica.AI. How streets shape women's freedom to move through a city, by day and after dark.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Prachi Chachondhia">
-<meta property="og:description" content="PhD researcher, GeoAI4Cities Lab, IISER Bhopal. How streets shape women's freedom to move through a city, by day and after dark.">
-<meta property="og:image" content="assets/img/street/market-night.jpg">
+<meta property="og:description" content="Prachi Chachondhia, PhD researcher at the GeoAI4Cities Lab, IISER Bhopal, and co-founder of Netrica.AI. How streets shape women's freedom to move through a city, by day and after dark.">
+<meta property="og:url" content="https://prachi-chachondhia.github.io/">
+<meta property="og:image" content="https://prachi-chachondhia.github.io/assets/img/street/market-night.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <!-- Raise v after changing the stylesheet or a script, so browsers fetch the new copy. -->
-<link rel="stylesheet" href="css/style.css?v=15">
+<link rel="stylesheet" href="css/style.css?v=16">
 <script>
   document.documentElement.className = 'js';
   /* The page keeps Bhopal time: night from sunset to sunrise in Bhopal (23.26 N, 77.41 E, IST),
@@ -32,28 +33,22 @@
     if (t === 'dark' || (t !== 'light' && window.BHOPAL().night)) document.documentElement.setAttribute('data-theme', 'dark');
   } catch (e) { if (window.BHOPAL().night) document.documentElement.setAttribute('data-theme', 'dark'); }
 </script>
-<script src="js/site.js?v=15" defer></script>
-<script src="js/street.js?v=15" defer></script>
-<script src="js/photos.js?v=15" defer></script>
-<script src="js/route.js?v=15" defer></script>
-<script src="js/river.js?v=15" defer></script>
-<script src="js/walk.js?v=15" defer></script>
+<script src="js/site.js?v=16" defer></script>
+<script src="js/route.js?v=16" defer></script>
+<script src="js/river.js?v=16" defer></script>
+<script src="js/walk.js?v=16" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="page" id="top">
 
   <header class="top">
-    <a class="name" href="#top">Prachi Chachondhia</a>
-    <nav aria-label="Sections">
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#startup">Startup</a>
-      <a href="#papers">Papers</a>
-      <a href="#news">News</a>
-      <a href="#experience">Experience</a>
-      <a href="#tales">Lab Tales</a>
-      <a href="#photography">Photography</a>
+    <a class="name" href="./">Prachi Chachondhia</a>
+    <nav aria-label="Pages">
+      <a href="./" aria-current="page">Home</a>
+      <a href="research.html">Research</a>
+      <a href="experience.html">Experience</a>
+      <a href="stories.html">Stories</a>
       <a href="https://drive.google.com/file/d/1UV635CsdXfXf1pB-7bGYML4MrY740puI/view?usp=drive_link">CV</a>
       <button type="button" class="textlink" id="theme" aria-pressed="false" hidden>Night</button>
     </nav>
@@ -66,7 +61,7 @@
       <p class="op-line">How do Bhopal&rsquo;s streets change after dark? <b>Walk her home.</b></p>
       <p class="bhopal-time"></p>
     </div>
-    <div class="walk" id="walkgame" data-src="js/walk-data.js?v=15" hidden>
+    <div class="walk" id="walkgame" data-src="js/walk-data.js?v=16" hidden>
       <div class="walk-map"><canvas aria-label="Map of central Bhopal with the walk"></canvas><div class="walk-top"><span class="walk-clock" aria-hidden="true">10:00 pm</span><span class="walk-when" role="group" aria-label="Time of day"><button type="button" data-t="night" aria-pressed="true">Night</button><button type="button" data-t="day" aria-pressed="false">Day</button></span></div></div>
       <div class="walk-panel" aria-live="polite"><p class="w-q">Loading Bhopal&rsquo;s streets&hellip;</p></div>
       <p class="walk-note">Routes, parks and landmarks come from OpenStreetMap. The people, streetlights and roadside trees are a simulation, placed by road type and time of day to show what she reacts to: they are not survey data, and this is a game, not safety advice. Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
@@ -95,15 +90,15 @@
     <div class="river" id="river">
       <svg class="river-water" aria-hidden="true"><path class="bank"/><path class="water"/><path class="flow"/></svg>
       <ol class="river-stops">
-        <li class="rs"><span class="rs-ic" aria-hidden="true"><svg viewBox="0 0 84 58"><ellipse class="wash g" cx="23" cy="21" rx="18" ry="14"/><path class="wash s" d="M2 56c18-9 50-9 80 0z"/><path d="M23 52V31m0 5-6-6m6 8 6-5"/><path d="M12 22c-4-9 7-16 13-11 6-5 16 2 12 9 5 4-1 12-7 10-3 4-12 4-14-1-5 0-8-5-4-7z"/><path d="M45 52V36l12-9 12 9v16m-28-13 16-13 16 13M54 52v-8h6v8"/><path d="M3 53h78"/></svg></span><span class="rs-dot" aria-hidden="true"></span><p class="rs-when">Childhood</p><h3 class="rs-where">A rural district</h3><ul class="rs-pins"><li class="rs-pin">Home district</li></ul><p class="rs-txt">Where a girl could go depended on how far, and at what hour.</p></li>
+        <li class="rs"><span class="rs-ic" aria-hidden="true"><svg viewBox="0 0 84 58"><ellipse class="wash g" cx="23" cy="21" rx="18" ry="14"/><path class="wash s" d="M2 56c18-9 50-9 80 0z"/><path d="M23 52V31m0 5-6-6m6 8 6-5"/><path d="M12 22c-4-9 7-16 13-11 6-5 16 2 12 9 5 4-1 12-7 10-3 4-12 4-14-1-5 0-8-5-4-7z"/><path d="M45 52V36l12-9 12 9v16m-28-13 16-13 16 13M54 52v-8h6v8"/><path d="M3 53h78"/></svg></span><span class="rs-dot" aria-hidden="true"></span><p class="rs-when">Childhood</p><h3 class="rs-where">A rural district</h3><ul class="rs-pins"><li class="rs-pin">Jhansi district</li></ul><p class="rs-txt">Where a girl could go depended on how far, and at what hour.</p></li>
         <li class="rs"><span class="rs-ic" aria-hidden="true"><svg viewBox="0 0 84 58"><path class="wash b" d="M44 34V10h9v24zm11 0V4h10v30zm12 0V16h9v18z"/><path d="M44 34V10h9v24m2 0V4h10v30m2 0V16h9v18M47 15h3m-3 6h3m7-11h4m-4 7h4m-4 7h4"/><rect x="6" y="28" width="42" height="17" rx="3"/><path d="M6 36h42M13 28v8m8-8v8m8-8v8m8-8v8"/><circle cx="15" cy="47" r="3"/><circle cx="39" cy="47" r="3"/><path d="M3 53h78"/></svg></span><span class="rs-dot" aria-hidden="true"></span><p class="rs-when">Age 14</p><h3 class="rs-where">To the city</h3><p class="rs-txt">The boundaries began to loosen. I kept finding stories: in novels, photographs and songs.</p></li>
-        <li class="rs"><span class="rs-ic" aria-hidden="true"><svg viewBox="0 0 84 58"><path class="wash s" d="M22 44V30h40v14z"/><path d="M14 44V15m-2.5 0h5L14 9zm56 29V15m-2.5 0h5L70 9zM11 22h6m50 0h6"/><path d="M22 44V30h40v14M22 30c0-6 4-9 8-9s8 3 8 9m8 0c0-6 4-9 8-9s8 3 8 9M34 30c0-9 4-13 8-13s8 4 8 13M42 17v-4m-12 8v-3m24 3v-3M38 44v-6a4 4 0 0 1 8 0v6"/><path class="wash b" d="M4 48h76v6H4z"/><path d="M5 50c5-2 9 2 14 0s9-2 14 0 9 2 14 0 9-2 14 0 9 2 14 0"/></svg></span><span class="rs-dot" aria-hidden="true"></span><p class="rs-when">2010 &ndash; 2014</p><h3 class="rs-where">B.E., Computer Science</h3><ul class="rs-pins"><li class="rs-pin">Bhopal</li><li class="rs-pin">Jhansi, 2013</li></ul><p class="rs-txt">At RGPV, Bhopal. A summer of training at BHEL, Jhansi: my first time inside a large organisation.</p></li>
+        <li class="rs"><span class="rs-ic" aria-hidden="true"><svg viewBox="0 0 84 58"><path class="wash s" d="M22 44V30h40v14z"/><path d="M14 44V15m-2.5 0h5L14 9zm56 29V15m-2.5 0h5L70 9zM11 22h6m50 0h6"/><path d="M22 44V30h40v14M22 30c0-6 4-9 8-9s8 3 8 9m8 0c0-6 4-9 8-9s8 3 8 9M34 30c0-9 4-13 8-13s8 4 8 13M42 17v-4m-12 8v-3m24 3v-3M38 44v-6a4 4 0 0 1 8 0v6"/><path class="wash b" d="M4 48h76v6H4z"/><path d="M5 50c5-2 9 2 14 0s9-2 14 0 9 2 14 0 9-2 14 0 9 2 14 0"/></svg></span><span class="rs-dot" aria-hidden="true"></span><p class="rs-when">2010 &ndash; 2014</p><h3 class="rs-where">B.E., Computer Science</h3><ul class="rs-pins"><li class="rs-pin">Indore</li><li class="rs-pin">Jhansi, 2013</li></ul><p class="rs-txt">An RGPV degree, studied in Indore. A summer of training at BHEL in Jhansi, my home district: my first time inside a large organisation.</p></li>
         <li class="rs"><span class="rs-ic" aria-hidden="true"><svg viewBox="0 0 84 58"><path class="wash s" d="M6 46h32v5H6z"/><path d="M6 51h32v-5H6zm3-5V32m9 14V32m8 14V32m9 14V32M7 32h30M9 32c0-7 6-11 13-11s13 4 13 11M22 21v-4"/><path class="wash g" d="M42 51l13-22 8 10 6-8 13 20z"/><path d="M42 51l13-22 8 10 6-8 13 20M51 36l4 2 4-3"/></svg></span><span class="rs-dot" aria-hidden="true"></span><p class="rs-when">2015 &ndash; 2017</p><h3 class="rs-where">M.Tech, Computer Science</h3><ul class="rs-pins"><li class="rs-pin">Banasthali</li><li class="rs-pin">Dehradun, 2015&ndash;16</li></ul><p class="rs-txt">At Banasthali Vidyapith, with GIS. An internship at the Indian Institute of Remote Sensing (ISRO), Dehradun.</p></li>
-        <li class="rs"><span class="rs-ic" aria-hidden="true"><svg viewBox="0 0 84 58"><path class="wash s" d="M15 52V31h54v21z"/><path d="M15 52V31h54v21M11 32l31-15 31 15M42 17V3h11l-3 3.5 3 3.5H42M37 52V41h10v11M21 37h8v6h-8zm34 0h8v6h-8z"/><path d="M3 53h78"/></svg></span><span class="rs-dot" aria-hidden="true"></span><p class="rs-when">Years later</p><h3 class="rs-where">My grandfather&rsquo;s village school</h3><ul class="rs-pins"><li class="rs-pin">Home village</li></ul><p class="rs-txt">A girl told me, &ldquo;You are lucky to live in a city.&rdquo; Her remark stayed with me.</p></li>
-        <li class="rs"><span class="rs-ic" aria-hidden="true"><svg viewBox="0 0 84 58"><path class="wash g" d="M4 52c4-12 10-18 14-20 3 6 3 14 0 20zm18 0c2-10 7-16 11-18 2 6 2 13-1 18z"/><path d="M11 53V34m0 8c-5-3-8-8-8-12 5 1 8 6 8 12m0-6c3-5 7-8 11-8-1 5-5 8-11 8m16 14V36m0 8c4-3 6-7 6-11-4 1-6 5-6 11"/><g transform="rotate(-28 60 20)"><rect x="55" y="15" width="10" height="10" rx="1"/><path d="M55 20H41m24 0h14M41 15h12v10H41zm26 0h12v10H67zM47 15v10m26-10v10"/></g><path d="M50 40c4 3 9 3 13 0m-17 5c7 5 15 5 21 0"/></svg></span><span class="rs-dot" aria-hidden="true"></span><p class="rs-when">2018 &ndash; 2020</p><h3 class="rs-where">Remote sensing, with <span class="nw">SAC-ISRO</span></h3><ul class="rs-pins"><li class="rs-pin">Anand, Gujarat</li></ul><p class="rs-txt">At Anand Agricultural University: crop spectral libraries, and a supply-chain decision tool.</p></li>
+        <li class="rs"><span class="rs-ic" aria-hidden="true"><svg viewBox="0 0 84 58"><path class="wash s" d="M15 52V31h54v21z"/><path d="M15 52V31h54v21M11 32l31-15 31 15M42 17V3h11l-3 3.5 3 3.5H42M37 52V41h10v11M21 37h8v6h-8zm34 0h8v6h-8z"/><path d="M3 53h78"/></svg></span><span class="rs-dot" aria-hidden="true"></span><p class="rs-when">Years later</p><h3 class="rs-where">My grandfather&rsquo;s school, in our village</h3><ul class="rs-pins"><li class="rs-pin">Pandori</li></ul><p class="rs-txt">A girl told me, &ldquo;You are lucky to live in a city.&rdquo; Her remark stayed with me.</p></li>
+        <li class="rs"><span class="rs-ic" aria-hidden="true"><svg viewBox="0 0 84 58"><path class="wash g" d="M4 52c4-12 10-18 14-20 3 6 3 14 0 20zm18 0c2-10 7-16 11-18 2 6 2 13-1 18z"/><path d="M11 53V34m0 8c-5-3-8-8-8-12 5 1 8 6 8 12m0-6c3-5 7-8 11-8-1 5-5 8-11 8m16 14V36m0 8c4-3 6-7 6-11-4 1-6 5-6 11"/><g transform="rotate(-28 60 20)"><rect x="55" y="15" width="10" height="10" rx="1"/><path d="M55 20H41m24 0h14M41 15h12v10H41zm26 0h12v10H67zM47 15v10m26-10v10"/></g><path d="M50 40c4 3 9 3 13 0m-17 5c7 5 15 5 21 0"/></svg></span><span class="rs-dot" aria-hidden="true"></span><p class="rs-when">2018 &ndash; 2020</p><h3 class="rs-where">Remote sensing, with <span class="nw">SAC-ISRO</span></h3><ul class="rs-pins"><li class="rs-pin">Ahmedabad, Gujarat</li></ul><p class="rs-txt">With Anand Agricultural University and the Space Applications Centre: crop spectral libraries, and a supply-chain decision tool.</p></li>
         <li class="rs"><span class="rs-ic" aria-hidden="true"><svg viewBox="0 0 84 58"><path class="wash b" d="M12 15h34v22H12z"/><rect x="10" y="13" width="38" height="26" rx="2"/><path d="M4 46h50l-5-7H9zM29 20v12m-6-6h12"/><path d="M60 8v11a8 8 0 0 0 16 0V8m-8 19v10a8 8 0 0 1-8 8h-1"/><circle cx="55" cy="45" r="3.5"/></svg></span><span class="rs-dot" aria-hidden="true"></span><p class="rs-when">2022 &ndash; 2023</p><h3 class="rs-where">AI Scientist</h3><ul class="rs-pins"><li class="rs-pin">Bengaluru</li></ul><p class="rs-txt">At iAssist Innovation Labs, building medical data systems.</p></li>
         <li class="rs"><span class="rs-ic" aria-hidden="true"><svg viewBox="0 0 84 58"><path class="wash s" d="M20 20h44a7 7 0 0 1 7 7v9a7 7 0 0 1-7 7H50l-4-6h-8l-4 6H20a7 7 0 0 1-7-7v-9a7 7 0 0 1 7-7z"/><path d="M20 20h44a7 7 0 0 1 7 7v9a7 7 0 0 1-7 7H50l-4-6h-8l-4 6H20a7 7 0 0 1-7-7v-9a7 7 0 0 1 7-7zm-7 11H5m66 0h8M24 14c5-6 31-6 36 0"/><path d="M74 12l4-4m-1 9 5-1"/></svg></span><span class="rs-dot" aria-hidden="true"></span><p class="rs-when">2023 &ndash; present</p><h3 class="rs-where">PhD, IISER Bhopal</h3><ul class="rs-pins"><li class="rs-pin">Bhopal</li></ul><p class="rs-txt">At the <a href="https://sites.google.com/iiserb.ac.in/geoai?usp=sharing">GeoAI4Cities Lab</a>: Bhopal&rsquo;s streets by day and after dark, and VR headsets taken into neighbourhoods.</p></li>
-        <li class="rs"><span class="rs-ic" aria-hidden="true"><svg viewBox="0 0 84 58"><path class="wash g" d="M4 52c10-8 28-8 40 0z"/><path d="M6 52V32h10v20m3 0V20h12v32m3 0V28h10v24M9 37h4m-4 6h4m9-17h6m-6 7h6m-6 7h6m9-5h4m-4 6h4"/><path class="rt" d="M48 50c8-2 6-12 14-14s8-9 8-14"/><path d="M70 23c-3-4-6-7-6-10a6 6 0 0 1 12 0c0 3-3 6-6 10z"/><circle cx="70" cy="13" r="2"/><path d="M3 53h78"/></svg></span><span class="rs-dot" aria-hidden="true"></span><p class="rs-when">2025 &ndash; present</p><h3 class="rs-where"><a href="#startup">Netrica.AI</a></h3><ul class="rs-pins"><li class="rs-pin">Bhopal</li></ul><p class="rs-txt">Co-founded with a labmate, to turn street measurements into tools for planners.</p></li>
+        <li class="rs"><span class="rs-ic" aria-hidden="true"><svg viewBox="0 0 84 58"><path class="wash g" d="M4 52c10-8 28-8 40 0z"/><path d="M6 52V32h10v20m3 0V20h12v32m3 0V28h10v24M9 37h4m-4 6h4m9-17h6m-6 7h6m-6 7h6m9-5h4m-4 6h4"/><path class="rt" d="M48 50c8-2 6-12 14-14s8-9 8-14"/><path d="M70 23c-3-4-6-7-6-10a6 6 0 0 1 12 0c0 3-3 6-6 10z"/><circle cx="70" cy="13" r="2"/><path d="M3 53h78"/></svg></span><span class="rs-dot" aria-hidden="true"></span><p class="rs-when">2025 &ndash; present</p><h3 class="rs-where"><a href="research.html#startup">Netrica.AI</a></h3><ul class="rs-pins"><li class="rs-pin">Bhopal</li></ul><p class="rs-txt">Co-founded with a labmate, to turn street measurements into tools for planners.</p></li>
         <li class="rs rs-next"><span class="rs-ic" aria-hidden="true"><svg class="rs-scene" viewBox="0 0 270 116"><path class="wash a" d="M171 24 136 104h74z"/><path class="wash g" d="M14 54c-8-14 6-28 18-22 10-10 28 0 22 14 8 8-2 20-12 16-6 8-24 6-28-8z"/><path class="wash s" d="M206 104V46l22-6 22 6v58z"/><path d="M34 104V64m0 10-8-7m8 11 9-8"/><path d="M14 54c-8-14 6-28 18-22 10-10 28 0 22 14 8 8-2 20-12 16-6 8-24 6-28-8z"/><path d="M70 92h42m-38 0v12m34-12v12M70 86h42"/><path d="M168 104V22c0-6 4-10 10-10h8m-3 0a6 6 0 0 1 0 8h-9"/><path d="M206 104V46l22-6 22 6v58m-44-38h44M214 66v-8h28v8m-26 38V78h12v26m6-26h10v12h-10z"/><path d="M200 66h56l-4-9h-48z"/><path d="M4 105h262"/><path class="lane" d="M120 112h30m20 0h30m20 0h30"/></svg></span><span class="rs-dot" aria-hidden="true"></span><p class="rs-when">Next</p><h3 class="rs-where">Testing better streets before they are built</h3><p class="rs-txt">Streetlights, active shopfronts and wider footpaths, tried out before construction. I am looking for a research environment to take this further.</p></li>
       </ol>
     </div>
@@ -114,111 +109,12 @@
         <p>Years later, I returned to the school my grandfather had built in our village. One girl told me I was lucky to live in a city. Her remark stayed with me. I realised that living in a city does not necessarily mean having the freedom to move through it. That freedom is shaped, in part, by the streets themselves and how they change after dark.</p>
         <p>My training in remote sensing and applied AI had taken me from developing crop spectral libraries and a supply-chain decision support system with SAC-ISRO at Anand Agricultural University to building medical data systems as an AI Scientist at iAssist Innovation Labs in Bengaluru. Her remark gave these technical experiences a new direction: what makes a street one that a woman feels able to walk, and at what hour?</p>
         <p>That question became my PhD research at the <a href="https://sites.google.com/iiserb.ac.in/geoai?usp=sharing">GeoAI4Cities Lab</a>, IISER Bhopal. I documented Bhopal's streets by day and after dark, and took virtual-reality headsets into neighbourhoods to understand how people perceived different street environments. In semi-rural areas, many participants had never encountered such equipment. Explaining the study, listening to their concerns and giving them time to participate became as important as the technology itself.</p>
-        <p>This work taught me that a street is not a fixed environment. Its lighting, visibility, greenery, pedestrian activity, traffic and sound change throughout the day, shaping how people experience it. I now study these day–night variations and, with a labmate, co-founded <a href="#startup">Netrica.AI</a> to translate urban measurements into tools for planners.</p>
+        <p>This work taught me that a street is not a fixed environment. Its lighting, visibility, greenery, pedestrian activity, traffic and sound change throughout the day, shaping how people experience it. I now study these day–night variations and, with a labmate, co-founded <a href="research.html#startup">Netrica.AI</a> to translate urban measurements into tools for planners.</p>
         <p>My next ambition is to move from measuring existing streets to testing better ones. I want to explore how perceived safety can inform design before construction, allowing interventions such as streetlights, active shopfronts and wider footpaths to be evaluated before they are built.</p>
         <p>I began this journey by listening to a girl describe the limits of her world. I now want to build tools that help us understand and change the environments that create those limits. I am looking for a research environment where I can take this work further.</p>
       </div>
     </details>
     <p class="cv river-cv">Outside research: photography, music, and watching how a city breathes. More in my <a href="https://drive.google.com/file/d/1UV635CsdXfXf1pB-7bGYML4MrY740puI/view?usp=drive_link">CV</a>.</p>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="daynight">
-    <div class="sec-h"><h2 id="daynight">Day and night</h2><p class="sub">would you feel safe on these streets?</p></div>
-    <div class="sec-b">
-      <figure id="street" class="street" data-mode="quiz" data-loc="market" data-p="0">
-        <div class="stage">
-          <img class="ph day" src="assets/img/street/market-day.jpg" width="1600" height="900" alt="A market street in Bairagarh by day: shop signs, goods out on the footpath, scooters parked and a couple riding down the middle of the road.">
-          <img class="ph night" src="assets/img/street/market-night.jpg" width="1600" height="900" alt="The same street after dark: most shutters down, one glaring street lamp, a food stall still lit on the right.">
-          <img class="sg day" src="assets/img/street/market-day-seg.png" width="1200" height="675" alt="">
-          <img class="sg night" src="assets/img/street/market-night-seg.png" width="1200" height="675" alt="">
-          <span class="tag tnight">Night</span><span class="tag tday">Day</span>
-          <div class="divider" aria-hidden="true"><span></span></div>
-          <div class="spots"></div>
-        </div>
-        <div class="street-tabs" role="tablist" aria-label="How to read the street">
-          <button type="button" role="tab" aria-selected="true" data-mode="quiz">Would you feel safe?</button>
-          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-mode="photo">Day and night</button>
-          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-mode="cues">What I look for</button>
-          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-mode="model">What a model sees</button>
-        </div>
-        <label class="wipe"><span>Day</span><input type="range" min="0" max="100" step="1" value="50" aria-label="How much of the street is shown at night"><span>Night</span></label>
-        <div class="places" role="group" aria-label="Choose a street">
-          <button type="button" data-loc="market" aria-pressed="true">Market street</button>
-          <button type="button" data-loc="trees" aria-pressed="false">Tree-lined road</button>
-          <button type="button" data-loc="flyover" aria-pressed="false">Under a flyover</button>
-        </div>
-        <div class="quiz" aria-live="polite"></div>
-        <div class="legend" aria-hidden="true"></div>
-        <div class="cue-list" role="group" aria-label="Cues in this street"></div>
-        <figcaption>
-          <p class="street-text">The same place in Bhopal, filmed by day and again after dark on my route surveys. Faces and number plates are blurred.</p>
-          <p class="street-note" aria-live="polite"></p>
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="projects">
-    <div class="sec-h"><h2 id="projects">Projects</h2></div>
-    <div class="sec-b">
-    <a class="feature" href="atlas/index.html">
-      <img src="assets/img/projects/atlas-card.jpg" width="640" height="480" loading="lazy" alt="A land-cover map of Bhopal: built-up areas in orange around the blue lakes, trees in green, farmland in ochre">
-      <span class="body"><span class="badge">Design preview</span>
-        <span class="h3">Bhopal Urban Intelligence Atlas</span>
-        <span class="p">One searchable map of what is already known about Bhopal&rsquo;s streets and neighbourhoods: land cover, roads, water, green space, transit stops and public facilities across a 1,387 km&sup2; study area, each layer with its source and date. Search for a place and see what the map knows about it.</span>
-        <span class="go">Open the Atlas &rarr;</span></span>
-    </a>
-    <p class="soon">More projects will appear here as the papers come out.</p>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="startup">
-    <div class="sec-h"><h2 id="startup">Startup</h2></div>
-    <div class="sec-b">
-    <div class="startup">
-      <a class="su-img" href="https://netrica.co.in/"><img src="assets/img/projects/netrica-card.jpg" width="640" height="480" loading="lazy" alt="The Netrica.AI website: AI that reads the city, street by street"></a>
-      <div>
-        <h3><a href="https://netrica.co.in/">Netrica.AI</a> <span class="badge live">Pre-launch &middot; patent filed</span></h3>
-        <p class="role">Co-founder and director, 2025 &ndash; present</p>
-        <p>A pre-launch company, started with a PhD labmate, that builds vision models to score streets for safety, accessibility and liveliness and to route people accordingly. I lead research on perception-based safety mapping, context-aware navigation and urban analytics, and turn research ideas into product.</p>
-        <ul class="su-facts">
-          <li>Patent filed in India (2025)</li>
-          <li>Incubated at AIC IISER Pune and IICE, IISER Bhopal</li>
-        </ul>
-        <p><a href="https://netrica.co.in/">netrica.co.in &rarr;</a></p>
-      </div>
-    </div>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="papers">
-    <div class="sec-h"><h2 id="papers">Papers</h2></div>
-    <div class="sec-b">
-    <ul class="pubs">
-      <li class="pub"><img src="assets/img/papers/twin.jpg" width="340" height="256" loading="lazy" alt=""><div>
-        <p class="t">Urban Digital Twin for Perception-Based Safety Analysis</p>
-        <p><i>IEEE International Geoscience and Remote Sensing Symposium (IGARSS) 2025</i>, Brisbane <span class="status">accepted abstract</span></p>
-        <p><a href="https://drive.google.com/file/d/1Wre5T4dc2Q3hMUprz0d4pplxgeq5UGbs/view?usp=drive_link">PDF</a></p>
-      </div></li>
-      <li class="pub"><img src="assets/img/papers/green.jpg" width="340" height="256" loading="lazy" alt=""><div>
-        <p class="t">Street Greenery Mapping for Dense Urban Regions Using Street View Imagery and Deep Learning</p>
-        <p><i>IEEE International Geoscience and Remote Sensing Symposium (IGARSS) 2025</i>, Brisbane <span class="status">accepted abstract</span></p>
-        <p><a href="https://drive.google.com/file/d/1YHFKb5WEZK7ppkKK0vgyyTP1zO3rHyCL/view?usp=drive_link">PDF</a></p>
-      </div></li>
-      <li class="pub"><img src="assets/img/papers/wetland.jpg" width="340" height="256" loading="lazy" alt=""><div>
-        <p class="t">Quantifying Wetland Loss in Bhopal Amidst Urban Sprawl: A Machine Learning Approach Using Multispectral Imagery</p>
-        <p><b>Prachi Chachondhia</b></p>
-        <p>In <i>Calibrating Urban Livability in the Global South</i>, pp. 510&ndash;520, 2024 (book chapter)</p>
-        <p><a href="https://doi.org/10.9734/bpi/mono/978-81-971889-1-6/CH38">DOI</a></p>
-      </div></li>
-      <li class="pub"><img src="assets/img/papers/lulc.jpg" width="340" height="256" loading="lazy" alt=""><div>
-        <p class="t">Performance evaluation of machine learning algorithms using optical and microwave data for LULC classification</p>
-        <p><b>Prachi Chachondhia</b>, Achala Shakya, Gaurav Kumar</p>
-        <p><i>Remote Sensing Applications: Society and Environment</i>, vol. 23, 100599, 2021</p>
-        <p><a href="https://doi.org/10.1016/j.rsase.2021.100599">DOI</a></p>
-      </div></li>
-    </ul>
     </div>
   </section>
 
@@ -228,334 +124,18 @@
     <ul class="rows news">
       <li><span class="when">2026</span><div><p>Awarded the MP Young Scientist Fellowship and the Anveshan Setu Fellowship, a WiML travel grant and NeurIPS financial assistance, and won the IEEE India Council&rsquo;s Technical Blog Writing Competition.</p></div></li>
       <li><span class="when">2026</span><div><p>Netrica.AI built a road-intelligence prototype for the Rodic InfraAI Innovation Challenge. More at <a href="https://netrica.co.in/">netrica.co.in</a>.</p></div></li>
-      <li><span class="when">Feb 2026</span><div><p>Invited to the Royal Academy of Engineering Frontiers Symposium with a travel grant, and gave a presentation at the British Embassy, Tokyo. <a class="more" href="#tale-tokyo">photos</a></p></div></li>
-      <li><span class="when">Aug 2025</span><div><p>Two abstracts accepted at IEEE IGARSS 2025 in Brisbane; attended with an IGARSS travel grant. <a class="more" href="#tale-igarss">photos</a></p></div></li>
-      <li><span class="when">Apr 2025</span><div><p>Seed funding from AIC-SEED&rsquo;s Plan-E cohort 1 (Atal Innovation Mission) for Netrica.AI. <a class="more" href="#tale-pune">photos</a></p></div></li>
-      <li><span class="when">Jan 2025</span><div><p>Student Innovation Grant from IICE, IISER Bhopal. <a class="more" href="#tale-sig">photos</a></p></div></li>
-      <li><span class="when">Jan 2025</span><div><p>Finalist in Talk Your Thesis at the India Science Festival. <a class="more" href="#tale-isf">photos</a></p></div></li>
-      <li><span class="when">Sep 2024</span><div><p>First prize in the Geo Innovation Challenge of India&rsquo;s National Geospatial Programme (DST). <a class="more" href="#tale-hackathon">photos</a></p></div></li>
+      <li><span class="when">Feb 2026</span><div><p>Invited to the Royal Academy of Engineering Frontiers Symposium with a travel grant, and gave a presentation at the British Embassy, Tokyo. <a class="more" href="stories.html#tale-tokyo">photos</a></p></div></li>
+      <li><span class="when">Aug 2025</span><div><p>Two abstracts accepted at IEEE IGARSS 2025 in Brisbane; attended with an IGARSS travel grant. <a class="more" href="stories.html#tale-igarss">photos</a></p></div></li>
+      <li><span class="when">Apr 2025</span><div><p>Seed funding from AIC-SEED&rsquo;s Plan-E cohort 1 (Atal Innovation Mission) for Netrica.AI. <a class="more" href="stories.html#tale-pune">photos</a></p></div></li>
+      <li><span class="when">Jan 2025</span><div><p>Student Innovation Grant from IICE, IISER Bhopal. <a class="more" href="stories.html#tale-sig">photos</a></p></div></li>
+      <li><span class="when">Jan 2025</span><div><p>Finalist in Talk Your Thesis at the India Science Festival. <a class="more" href="stories.html#tale-isf">photos</a></p></div></li>
+      <li><span class="when">Sep 2024</span><div><p>First prize in the Geo Innovation Challenge of India&rsquo;s National Geospatial Programme (DST). <a class="more" href="stories.html#tale-hackathon">photos</a></p></div></li>
       <li><span class="when">Jun 2024</span><div><p>Received the WISE-KIRAN PhD fellowship (DST).</p></div></li>
     </ul>
     </div>
   </section>
-
-  <section class="sec" aria-labelledby="experience">
-    <div class="sec-h"><h2 id="experience">Experience</h2></div>
-    <div class="sec-b">
-    <ul class="rows">
-      <li>
-        <span class="when">2023 &ndash; present</span>
-        <div>
-          <p><b>PhD researcher</b>, <a href="https://sites.google.com/iiserb.ac.in/geoai?usp=sharing">GeoAI4Cities Lab</a>, IISER Bhopal</p>
-          <ul>
-            <li>Women&rsquo;s perception of safety in urban environments, studied with geospatial, visual and AI-based methods.</li>
-            <li>How pedestrian, traffic, visual and acoustic characteristics of streets change over the day.</li>
-            <li>I coordinate the lab&rsquo;s weekly research discussions and mentor students.</li>
-          </ul>
-        </div>
-      </li>
-      <li>
-        <span class="when">Jun 2022 &ndash; Jul 2023</span>
-        <div>
-          <p><b>AI Scientist</b>, iAssist Innovation Labs, Bengaluru</p>
-          <p>Medical data extraction for ICICI Lombard, delivering structured and unstructured healthcare datasets. Worked with development teams and the client on production-ready data, handled production issues and customer-focused research under tight timelines, and mentored interns.</p>
-        </div>
-      </li>
-      <li>
-        <span class="when">Feb 2018 &ndash; Jun 2020</span>
-        <div>
-          <p><b>Junior Research Fellow</b>, Anand Agricultural University, Anand, with SAC-ISRO</p>
-          <p><i>Spectral library and spectral sensitivity analysis for multiple crops and growth stages.</i> Collected hyperspectral field data, documented acquisition protocols, implemented time-series analysis in Python, ran PROSAIL-based band sensitivity analysis, developed growth-stage prediction algorithms, and built a photo library of crops through their phenological stages.</p>
-          <p><i>Decision support system for supply-chain logistics</i>, built with the Space Applications Centre, Ahmedabad for the Ministry of Food Processing Industries. Wrote a Python tool that routes milk procurement to the nearest cooling centre by the most efficient path, did field analysis of infrastructure and service gaps in Rajasthan, and delivered policy proposals to the Ministry.</p>
-        </div>
-      </li>
-      <li>
-        <span class="when">Jul 2015 &ndash; Apr 2016</span>
-        <div>
-          <p><b>Intern</b>, Indian Institute of Remote Sensing (ISRO), Dehradun</p>
-          <p>Built a central archive for ground-truth data collection, including collecting and managing the satellite data behind it.</p>
-        </div>
-      </li>
-      <li>
-        <span class="when">Jun &ndash; Jul 2013</span>
-        <div>
-          <p><b>Trainee</b>, Bharat Heavy Electricals Limited (BHEL), Jhansi</p>
-          <p>An asset management system for electrical systems; first experience of working inside a large organisation.</p>
-        </div>
-      </li>
-    </ul>
-
-    <h3 id="teaching">Teaching assistant, IISER Bhopal</h3>
-    <ul class="rows">
-      <li><span class="when">2024, 2025</span><div><p>Artificial Intelligence (Jan&ndash;Apr)</p></div></li>
-      <li><span class="when">2024, 2025</span><div><p>Cloud Computing (Aug&ndash;Nov)</p></div></li>
-      <li><span class="when">2026</span><div><p>Data Structures (Jan&ndash;Apr)</p></div></li>
-      <li><span class="when">2026</span><div><p>Applied Accelerated AI (from Aug)</p></div></li>
-    </ul>
-    <p class="dim">Tutorials, assignment evaluation, mentoring and academic support.</p>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="education">
-    <div class="sec-h"><h2 id="education">Education</h2></div>
-    <div class="sec-b">
-    <ul class="rows">
-      <li>
-        <span class="when">2023 &ndash; present</span>
-        <div class="school">
-          <div>
-            <p><b>PhD</b>, <a href="https://dse.iiserb.ac.in/">Data Science and Engineering</a> (GeoAI4Cities Lab)</p>
-            <p><a href="https://www.iiserb.ac.in/">Indian Institute of Science Education and Research (IISER) Bhopal</a></p>
-          </div>
-          <img src="assets/img/edu/iiserb.jpg" width="1600" height="653" loading="lazy" alt="The IISER Bhopal gate at night">
-        </div>
-      </li>
-      <li>
-        <span class="when">2015 &ndash; 2017</span>
-        <div class="school">
-          <div>
-            <p><b>M.Tech.</b>, <a href="http://www.banasthali.org/banasthali/wcms/en/home/lower-menu/faculties/maths-app-comp-tech/computer_science/index.html">Computer Science</a></p>
-            <p><a href="http://www.banasthali.org/banasthali/wcms/en/home/">Banasthali Vidyapith</a></p>
-            <p class="dim">Geographic information systems, advanced algorithms, soft computing.</p>
-          </div>
-          <img src="assets/img/edu/banasthali.jpg" width="800" height="599" loading="lazy" alt="The Banasthali Vidyapith gate at sunset">
-        </div>
-      </li>
-      <li>
-        <span class="when">2010 &ndash; 2014</span>
-        <div class="school">
-          <div>
-            <p><b>B.E.</b>, Computer Science</p>
-            <p><a href="https://www.rgpv.ac.in/">Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV)</a>, Bhopal</p>
-          </div>
-          <img src="assets/img/edu/rgpv.jpg" width="800" height="400" loading="lazy" alt="The RGPV gate">
-        </div>
-      </li>
-    </ul>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="skills">
-    <div class="sec-h"><h2 id="skills">What I work with</h2></div>
-    <div class="sec-b">
-    <div class="skills">
-      <div><h3>Research and AI</h3><ul>
-        <li>Machine learning and deep learning, from model design to implementation</li>
-        <li>GeoAI and spatial analytics</li>
-        <li>Statistical modelling</li>
-        <li>Street-level imagery, 360&deg; video and VR surveys</li>
-      </ul></div>
-      <div><h3>Tools</h3><ul>
-        <li>Python, for algorithms and pipelines</li>
-        <li>QGIS, ArcGIS, Google Earth Engine</li>
-        <li>Research-to-production: internal tools and services</li>
-      </ul></div>
-      <div><h3>Data and process</h3><ul>
-        <li>Data quality: cleaning, preparation, constraint review</li>
-        <li>Technical documentation and white papers</li>
-        <li>Research ethics and privacy</li>
-      </ul></div>
-      <div><h3>Working with people</h3><ul>
-        <li>Startup and product development</li>
-        <li>Research and grant writing</li>
-        <li>Fieldwork with communities; mentoring students</li>
-        <li>English and Hindi</li>
-      </ul></div>
-    </div>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="tales">
-    <div class="sec-h"><h2 id="tales">Lab Tales</h2></div>
-    <div class="sec-b">
-    <p>A glimpse into my lab work, experiments, behind-the-scenes moments, and memories captured during research!!</p>
-    <h3 class="tales-sub">IISER Bhopal</h3>
-    <ul class="tales">
-      <li id="tale-tokyo"><figure class="tale" data-gallery="tokyo" data-caption="Royal Academy of Engineering Frontiers · Tokyo · Feb 2026">
-          <a href="assets/img/tales/tokyo/01.jpg"><img src="assets/img/tales/tokyo/01-t.jpg" width="480" height="640" loading="lazy" alt="Royal Academy of Engineering Frontiers, photo 1 of 11"></a>
-          <figcaption><b>Royal Academy of Engineering Frontiers</b><span>Tokyo · Feb 2026 · 11 photos</span></figcaption>
-          <div hidden>
-            <a href="assets/img/tales/tokyo/02.jpg" data-alt="Royal Academy of Engineering Frontiers, photo 2 of 11"></a>
-            <a href="assets/img/tales/tokyo/03.jpg" data-alt="Royal Academy of Engineering Frontiers, photo 3 of 11"></a>
-            <a href="assets/img/tales/tokyo/04.jpg" data-alt="Royal Academy of Engineering Frontiers, photo 4 of 11"></a>
-            <a href="assets/img/tales/tokyo/05.jpg" data-alt="Royal Academy of Engineering Frontiers, photo 5 of 11"></a>
-            <a href="assets/img/tales/tokyo/06.jpg" data-alt="Royal Academy of Engineering Frontiers, photo 6 of 11"></a>
-            <a href="assets/img/tales/tokyo/07.jpg" data-alt="Royal Academy of Engineering Frontiers, photo 7 of 11"></a>
-            <a href="assets/img/tales/tokyo/08.jpg" data-alt="Royal Academy of Engineering Frontiers, photo 8 of 11"></a>
-            <a href="assets/img/tales/tokyo/09.jpg" data-alt="Royal Academy of Engineering Frontiers, photo 9 of 11"></a>
-            <a href="assets/img/tales/tokyo/10.jpg" data-alt="Royal Academy of Engineering Frontiers, photo 10 of 11"></a>
-            <a href="assets/img/tales/tokyo/11.jpg" data-alt="Royal Academy of Engineering Frontiers, photo 11 of 11"></a>
-          </div>
-        </figure></li>
-      <li id="tale-igarss"><figure class="tale" data-gallery="igarss" data-caption="IEEE IGARSS 2025 · Brisbane · Aug 2025">
-          <a href="assets/img/tales/igarss/01.jpg"><img src="assets/img/tales/igarss/01-t.jpg" width="480" height="640" loading="lazy" alt="IEEE IGARSS 2025, photo 1 of 6"></a>
-          <figcaption><b>IEEE IGARSS 2025</b><span>Brisbane · Aug 2025 · 6 photos</span></figcaption>
-          <div hidden>
-            <a href="assets/img/tales/igarss/02.jpg" data-alt="IEEE IGARSS 2025, photo 2 of 6"></a>
-            <a href="assets/img/tales/igarss/03.jpg" data-alt="IEEE IGARSS 2025, photo 3 of 6"></a>
-            <a href="assets/img/tales/igarss/04.jpg" data-alt="IEEE IGARSS 2025, photo 4 of 6"></a>
-            <a href="assets/img/tales/igarss/05.jpg" data-alt="IEEE IGARSS 2025, photo 5 of 6"></a>
-            <a href="assets/img/tales/igarss/06.jpg" data-alt="IEEE IGARSS 2025, photo 6 of 6"></a>
-          </div>
-        </figure></li>
-      <li id="tale-pune"><figure class="tale" data-gallery="pune" data-caption="IISER Pune, seed funding · Pune · Apr 2025">
-          <a href="assets/img/tales/pune/01.jpg"><img src="assets/img/tales/pune/01-t.jpg" width="640" height="426" loading="lazy" alt="IISER Pune, seed funding, photo 1 of 13"></a>
-          <figcaption><b>IISER Pune, seed funding</b><span>Pune · Apr 2025 · 13 photos</span></figcaption>
-          <div hidden>
-            <a href="assets/img/tales/pune/02.jpg" data-alt="IISER Pune, seed funding, photo 2 of 13"></a>
-            <a href="assets/img/tales/pune/03.jpg" data-alt="IISER Pune, seed funding, photo 3 of 13"></a>
-            <a href="assets/img/tales/pune/04.jpg" data-alt="IISER Pune, seed funding, photo 4 of 13"></a>
-            <a href="assets/img/tales/pune/05.jpg" data-alt="IISER Pune, seed funding, photo 5 of 13"></a>
-            <a href="assets/img/tales/pune/06.jpg" data-alt="IISER Pune, seed funding, photo 6 of 13"></a>
-            <a href="assets/img/tales/pune/07.jpg" data-alt="IISER Pune, seed funding, photo 7 of 13"></a>
-            <a href="assets/img/tales/pune/08.jpg" data-alt="IISER Pune, seed funding, photo 8 of 13"></a>
-            <a href="assets/img/tales/pune/09.jpg" data-alt="IISER Pune, seed funding, photo 9 of 13"></a>
-            <a href="assets/img/tales/pune/10.jpg" data-alt="IISER Pune, seed funding, photo 10 of 13"></a>
-            <a href="assets/img/tales/pune/11.jpg" data-alt="IISER Pune, seed funding, photo 11 of 13"></a>
-            <a href="assets/img/tales/pune/12.jpg" data-alt="IISER Pune, seed funding, photo 12 of 13"></a>
-            <a href="assets/img/tales/pune/13.jpg" data-alt="IISER Pune, seed funding, photo 13 of 13"></a>
-          </div>
-        </figure></li>
-      <li id="tale-isf"><figure class="tale" data-gallery="isf" data-caption="India Science Festival · Pune · Jan 2025">
-          <a href="assets/img/tales/isf/01.jpg"><img src="assets/img/tales/isf/01-t.jpg" width="640" height="360" loading="lazy" alt="India Science Festival, photo 1 of 3"></a>
-          <figcaption><b>India Science Festival</b><span>Pune · Jan 2025 · 3 photos</span></figcaption>
-          <div hidden>
-            <a href="assets/img/tales/isf/02.jpg" data-alt="India Science Festival, photo 2 of 3"></a>
-            <a href="assets/img/tales/isf/03.jpg" data-alt="India Science Festival, photo 3 of 3"></a>
-          </div>
-        </figure></li>
-      <li id="tale-sig"><figure class="tale" data-gallery="sig" data-caption="Student Innovation Grant · IISER Bhopal · Jan 2025">
-          <a href="assets/img/tales/sig/01.jpg"><img src="assets/img/tales/sig/01-t.jpg" width="640" height="426" loading="lazy" alt="Student Innovation Grant, photo 1 of 2"></a>
-          <figcaption><b>Student Innovation Grant</b><span>IISER Bhopal · Jan 2025 · 2 photos</span></figcaption>
-          <div hidden>
-            <a href="assets/img/tales/sig/02.jpg" data-alt="Student Innovation Grant, photo 2 of 2"></a>
-          </div>
-        </figure></li>
-      <li id="tale-hackathon"><figure class="tale" data-gallery="hackathon" data-caption="GeoSpatial Hackathon · Hyderabad · Sep 2024">
-          <a href="assets/img/tales/hackathon/01.jpg"><img src="assets/img/tales/hackathon/01-t.jpg" width="640" height="426" loading="lazy" alt="GeoSpatial Hackathon, photo 1 of 6"></a>
-          <figcaption><b>GeoSpatial Hackathon</b><span>Hyderabad · Sep 2024 · 6 photos</span></figcaption>
-          <div hidden>
-            <a href="assets/img/tales/hackathon/02.jpg" data-alt="GeoSpatial Hackathon, photo 2 of 6"></a>
-            <a href="assets/img/tales/hackathon/03.jpg" data-alt="GeoSpatial Hackathon, photo 3 of 6"></a>
-            <a href="assets/img/tales/hackathon/04.jpg" data-alt="GeoSpatial Hackathon, photo 4 of 6"></a>
-            <a href="assets/img/tales/hackathon/05.jpg" data-alt="GeoSpatial Hackathon, photo 5 of 6"></a>
-            <a href="assets/img/tales/hackathon/06.jpg" data-alt="GeoSpatial Hackathon, photo 6 of 6"></a>
-          </div>
-        </figure></li>
-      <li id="tale-field"><figure class="tale" data-gallery="field" data-caption="Field visit">
-          <a href="assets/img/tales/field/01.jpg"><img src="assets/img/tales/field/01-t.jpg" width="640" height="465" loading="lazy" alt="Field visit, photo 1 of 4"></a>
-          <figcaption><b>Field visit</b><span>4 photos</span></figcaption>
-          <div hidden>
-            <a href="assets/img/tales/field/02.jpg" data-alt="Field visit, photo 2 of 4"></a>
-            <a href="assets/img/tales/field/03.jpg" data-alt="Field visit, photo 3 of 4"></a>
-            <a href="assets/img/tales/field/04.jpg" data-alt="Field visit, photo 4 of 4"></a>
-          </div>
-        </figure></li>
-      <li id="tale-labvisit"><figure class="tale" data-gallery="labvisit" data-caption="Lab visit">
-          <a href="assets/img/tales/labvisit/01.jpg"><img src="assets/img/tales/labvisit/01-t.jpg" width="640" height="480" loading="lazy" alt="Lab visit, photo 1 of 3"></a>
-          <figcaption><b>Lab visit</b><span>3 photos</span></figcaption>
-          <div hidden>
-            <a href="assets/img/tales/labvisit/02.jpg" data-alt="Lab visit, photo 2 of 3"></a>
-            <a href="assets/img/tales/labvisit/03.jpg" data-alt="Lab visit, photo 3 of 3"></a>
-          </div>
-        </figure></li>
-      <li id="tale-outing"><figure class="tale" data-gallery="outing" data-caption="Lab outing">
-          <a href="assets/img/tales/outing/01.jpg"><img src="assets/img/tales/outing/01-t.jpg" width="640" height="425" loading="lazy" alt="Lab outing, photo 1 of 9"></a>
-          <figcaption><b>Lab outing</b><span>9 photos</span></figcaption>
-          <div hidden>
-            <a href="assets/img/tales/outing/02.jpg" data-alt="Lab outing, photo 2 of 9"></a>
-            <a href="assets/img/tales/outing/03.jpg" data-alt="Lab outing, photo 3 of 9"></a>
-            <a href="assets/img/tales/outing/04.jpg" data-alt="Lab outing, photo 4 of 9"></a>
-            <a href="assets/img/tales/outing/05.jpg" data-alt="Lab outing, photo 5 of 9"></a>
-            <a href="assets/img/tales/outing/06.jpg" data-alt="Lab outing, photo 6 of 9"></a>
-            <a href="assets/img/tales/outing/07.jpg" data-alt="Lab outing, photo 7 of 9"></a>
-            <a href="assets/img/tales/outing/08.jpg" data-alt="Lab outing, photo 8 of 9"></a>
-            <a href="assets/img/tales/outing/09.jpg" data-alt="Lab outing, photo 9 of 9"></a>
-          </div>
-        </figure></li>
-    </ul>
-    <h3 class="tales-sub">Before the PhD</h3>
-    <ul class="tales">
-      <li><figure class="tale" data-gallery="aau" data-caption="AAU Lab · Anand Agricultural University · 2018–2020">
-          <a href="assets/img/tales/aau/01.jpg"><img src="assets/img/tales/aau/01-t.jpg" width="640" height="360" loading="lazy" alt="AAU Lab, photo 1 of 12"></a>
-          <figcaption><b>AAU Lab</b><span>Anand Agricultural University · 2018–2020 · 12 photos</span></figcaption>
-          <div hidden>
-            <a href="assets/img/tales/aau/02.jpg" data-alt="AAU Lab, photo 2 of 12"></a>
-            <a href="assets/img/tales/aau/03.jpg" data-alt="AAU Lab, photo 3 of 12"></a>
-            <a href="assets/img/tales/aau/04.jpg" data-alt="AAU Lab, photo 4 of 12"></a>
-            <a href="assets/img/tales/aau/05.jpg" data-alt="AAU Lab, photo 5 of 12"></a>
-            <a href="assets/img/tales/aau/06.jpg" data-alt="AAU Lab, photo 6 of 12"></a>
-            <a href="assets/img/tales/aau/07.jpg" data-alt="AAU Lab, photo 7 of 12"></a>
-            <a href="assets/img/tales/aau/08.jpg" data-alt="AAU Lab, photo 8 of 12"></a>
-            <a href="assets/img/tales/aau/09.jpg" data-alt="AAU Lab, photo 9 of 12"></a>
-            <a href="assets/img/tales/aau/10.jpg" data-alt="AAU Lab, photo 10 of 12"></a>
-            <a href="assets/img/tales/aau/11.jpg" data-alt="AAU Lab, photo 11 of 12"></a>
-            <a href="assets/img/tales/aau/12.jpg" data-alt="AAU Lab, photo 12 of 12"></a>
-          </div>
-        </figure></li>
-    </ul>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="photography">
-    <div class="sec-h"><h2 id="photography">Photography</h2><p class="sub">five journeys</p></div>
-    <div class="sec-b">
-    <div class="trips">
-      <p class="trips-intro">Photographs from five journeys, one stop each. Pick a stop, then step through; at the last photograph the line carries on to the next journey.</p>
-      <ol class="trip-stops" hidden>
-        <li><button type="button" data-t="0" aria-pressed="true"><i></i><b>Rajasthan</b><small>6 photos</small></button></li>
-        <li><button type="button" data-t="1" aria-pressed="false"><i></i><b>Punjab</b><small>3 photos</small></button></li>
-        <li><button type="button" data-t="2" aria-pressed="false"><i></i><b>Uttar Pradesh</b><small>4 photos</small></button></li>
-        <li><button type="button" data-t="3" aria-pressed="false"><i></i><b>West Bengal &amp; Odisha</b><small>4 photos</small></button></li>
-        <li><button type="button" data-t="4" aria-pressed="false"><i></i><b>Gujarat</b><small>6 photos</small></button></li>
-      </ol>
-      <figure class="trip-view" hidden>
-        <div class="trip-frame" tabindex="0" aria-label="Photograph viewer: use the arrow keys">
-          <img alt="" decoding="async">
-          <button type="button" class="trip-prev" aria-label="Previous photograph">&lsaquo;</button>
-          <button type="button" class="trip-next" aria-label="Next photograph">&rsaquo;</button>
-        </div>
-        <figcaption><p class="trip-line"></p><p class="trip-meta"><span class="trip-n" aria-live="polite"></span> <span class="trip-alt"></span> <button type="button" class="textlink trip-big">View large</button></p></figcaption>
-      </figure>
-      <div class="trip-sets">
-        <div class="trip-set" data-gallery="trip-rajasthan" data-caption="Rajasthan" data-line="Sandstone, a camel on the sand, a blue lane, a horse cart under arches."><h3>Rajasthan</h3>
-          <a href="assets/img/photos/rajasthan/01.jpg" data-thumb="assets/img/photos/rajasthan/01-t.jpg" data-alt="A carved sandstone haveli above a crowd">A carved sandstone haveli above a crowd</a>
-          <a href="assets/img/photos/rajasthan/02.jpg" data-thumb="assets/img/photos/rajasthan/02-t.jpg" data-alt="Someone taking a photograph on a jetty, a white pavilion behind">Someone taking a photograph on a jetty, a white pavilion behind</a>
-          <a href="assets/img/photos/rajasthan/03.jpg" data-thumb="assets/img/photos/rajasthan/03-t.jpg" data-alt="A camel, close up, on the sand">A camel, close up, on the sand</a>
-          <a href="assets/img/photos/rajasthan/04.jpg" data-thumb="assets/img/photos/rajasthan/04-t.jpg" data-alt="A blue-washed lane with a potted plant">A blue-washed lane with a potted plant</a>
-          <a href="assets/img/photos/rajasthan/05.jpg" data-thumb="assets/img/photos/rajasthan/05-t.jpg" data-alt="A horse cart under sandstone arches">A horse cart under sandstone arches</a>
-          <a href="assets/img/photos/rajasthan/06.jpg" data-thumb="assets/img/photos/rajasthan/06-t.jpg" data-alt="A red sandstone building with green shutters">A red sandstone building with green shutters</a>
-        </div>
-        <div class="trip-set" data-gallery="trip-punjab" data-caption="Punjab" data-line="Red brick round a courtyard, the Golden Temple across the water, a red gateway."><h3>Punjab</h3>
-          <a href="assets/img/photos/punjab/01.jpg" data-thumb="assets/img/photos/punjab/01-t.jpg" data-alt="Red brick buildings round a courtyard under a wide sky">Red brick buildings round a courtyard under a wide sky</a>
-          <a href="assets/img/photos/punjab/02.jpg" data-thumb="assets/img/photos/punjab/02-t.jpg" data-alt="The Golden Temple across the water">The Golden Temple across the water</a>
-          <a href="assets/img/photos/punjab/03.jpg" data-thumb="assets/img/photos/punjab/03-t.jpg" data-alt="A red gateway at the end of a street">A red gateway at the end of a street</a>
-        </div>
-        <div class="trip-set" data-gallery="trip-up" data-caption="Uttar Pradesh" data-line="The evening aarti on the ghats, and clay lamps among marigolds."><h3>Uttar Pradesh</h3>
-          <a href="assets/img/photos/up/01.jpg" data-thumb="assets/img/photos/up/01-t.jpg" data-alt="An evening aarti on the ghats, in black and white">An evening aarti on the ghats, in black and white</a>
-          <a href="assets/img/photos/up/02.jpg" data-thumb="assets/img/photos/up/02-t.jpg" data-alt="A priest raising a lamp during the aarti">A priest raising a lamp during the aarti</a>
-          <a href="assets/img/photos/up/03.jpg" data-thumb="assets/img/photos/up/03-t.jpg" data-alt="A brightly lit statue at night">A brightly lit statue at night</a>
-          <a href="assets/img/photos/up/04.jpg" data-thumb="assets/img/photos/up/04-t.jpg" data-alt="Clay lamps among marigolds">Clay lamps among marigolds</a>
-        </div>
-        <div class="trip-set" data-gallery="trip-wbo" data-caption="West Bengal &amp; Odisha" data-line="Boats on a wide river, a yellow taxi on Howrah Bridge, a stone temple."><h3>West Bengal &amp; Odisha</h3>
-          <a href="assets/img/photos/wbo/01.jpg" data-thumb="assets/img/photos/wbo/01-t.jpg" data-alt="Boats on a wide river under a pale sky">Boats on a wide river under a pale sky</a>
-          <a href="assets/img/photos/wbo/02.jpg" data-thumb="assets/img/photos/wbo/02-t.jpg" data-alt="A woman in red walking through a stone temple, in black and white">A woman in red walking through a stone temple, in black and white</a>
-          <a href="assets/img/photos/wbo/03.jpg" data-thumb="assets/img/photos/wbo/03-t.jpg" data-alt="Howrah Bridge with a yellow taxi">Howrah Bridge with a yellow taxi</a>
-          <a href="assets/img/photos/wbo/04.jpg" data-thumb="assets/img/photos/wbo/04-t.jpg" data-alt="A ferry on open water">A ferry on open water</a>
-        </div>
-        <div class="trip-set" data-gallery="trip-gujarat" data-caption="Gujarat" data-line="A small train, a carved red doorway, stone lattice windows."><h3>Gujarat</h3>
-          <a href="assets/img/photos/gujarat/01.jpg" data-thumb="assets/img/photos/gujarat/01-t.jpg" data-alt="A roadside shelter, in black and white">A roadside shelter, in black and white</a>
-          <a href="assets/img/photos/gujarat/02.jpg" data-thumb="assets/img/photos/gujarat/02-t.jpg" data-alt="A small train, framed in black">A small train, framed in black</a>
-          <a href="assets/img/photos/gujarat/03.jpg" data-thumb="assets/img/photos/gujarat/03-t.jpg" data-alt="A carved doorway painted red">A carved doorway painted red</a>
-          <a href="assets/img/photos/gujarat/04.jpg" data-thumb="assets/img/photos/gujarat/04-t.jpg" data-alt="A train seen from a carriage window">A train seen from a carriage window</a>
-          <a href="assets/img/photos/gujarat/05.jpg" data-thumb="assets/img/photos/gujarat/05-t.jpg" data-alt="A church behind flowering plants">A church behind flowering plants</a>
-          <a href="assets/img/photos/gujarat/06.jpg" data-thumb="assets/img/photos/gujarat/06-t.jpg" data-alt="Arched stone windows with a lattice, looking out on trees">Arched stone windows with a lattice, looking out on trees</a>
-        </div>
-      </div>
-    </div>
-    </div>
-  </section>
   </div>
+  <nav class="pager" aria-label="Next page"><a href="research.html">Next: Research <span aria-hidden="true">&rarr;</span></a></nav>
   </main>
 
   <footer class="foot">

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab Tales and Photography · Prachi Chachondhia</title>
+<meta name="claude:search" content="The stories page of a PhD researcher: lab tales from conferences, hackathons and fieldwork with photographs, and a photography viewer of journeys. Map-and-paper look with a sodium-lamp amber accent.">
+<meta name="description" content="Lab tales and travel photographs by Prachi Chachondhia.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lab Tales and Photography · Prachi Chachondhia">
+<meta property="og:description" content="Lab tales and travel photographs by Prachi Chachondhia.">
+<meta property="og:url" content="https://prachi-chachondhia.github.io/stories.html">
+<meta property="og:image" content="https://prachi-chachondhia.github.io/assets/img/street/market-night.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- Raise v after changing the stylesheet or a script, so browsers fetch the new copy. -->
+<link rel="stylesheet" href="css/style.css?v=16">
+<script>
+  document.documentElement.className = 'js';
+  /* The page keeps Bhopal time: night from sunset to sunrise in Bhopal (23.26 N, 77.41 E, IST),
+     unless the visitor has picked day or night with the switch in the menu. Sun times: NOAA approximation. */
+  window.BHOPAL = function (now) {
+    var r = Math.PI / 180, lat = 23.26, lon = 77.41, ist = new Date((now || new Date()).getTime() + 330 * 6e4);
+    var doy = Math.floor((Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate()) - Date.UTC(ist.getUTCFullYear(), 0, 0)) / 864e5);
+    var g = 2 * Math.PI / 365 * (doy - .5);
+    var eq = 229.18 * (.000075 + .001868 * Math.cos(g) - .032077 * Math.sin(g) - .014615 * Math.cos(2 * g) - .040849 * Math.sin(2 * g));
+    var de = .006918 - .399912 * Math.cos(g) + .070257 * Math.sin(g) - .006758 * Math.cos(2 * g) + .000907 * Math.sin(2 * g) - .002697 * Math.cos(3 * g) + .00148 * Math.sin(3 * g);
+    var ha = Math.acos(Math.cos(90.833 * r) / (Math.cos(lat * r) * Math.cos(de)) - Math.tan(lat * r) * Math.tan(de)) / r;
+    var rise = 720 - 4 * (lon + ha) - eq + 330, set = 720 - 4 * (lon - ha) - eq + 330, m = ist.getUTCHours() * 60 + ist.getUTCMinutes();
+    return { min: m, rise: rise, set: set, night: m < rise || m >= set };
+  };
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || (t !== 'light' && window.BHOPAL().night)) document.documentElement.setAttribute('data-theme', 'dark');
+  } catch (e) { if (window.BHOPAL().night) document.documentElement.setAttribute('data-theme', 'dark'); }
+</script>
+<script src="js/site.js?v=16" defer></script>
+<script src="js/route.js?v=16" defer></script>
+<script src="js/photos.js?v=16" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page" id="top">
+
+  <header class="top">
+    <a class="name" href="./">Prachi Chachondhia</a>
+    <nav aria-label="Pages">
+      <a href="./">Home</a>
+      <a href="research.html">Research</a>
+      <a href="experience.html">Experience</a>
+      <a href="stories.html" aria-current="page">Stories</a>
+      <a href="https://drive.google.com/file/d/1UV635CsdXfXf1pB-7bGYML4MrY740puI/view?usp=drive_link">CV</a>
+      <button type="button" class="textlink" id="theme" aria-pressed="false" hidden>Night</button>
+    </nav>
+    <div class="route" aria-hidden="true" hidden></div>
+  </header>
+
+  <main id="main">
+  <header class="page-head">
+    <h1>Stories</h1>
+    <p>Lab tales from the road, and the photographs I take along the way.</p>
+  </header>
+
+<div class="secs">
+  <section class="sec" aria-labelledby="tales">
+    <div class="sec-h"><h2 id="tales">Lab Tales</h2></div>
+    <div class="sec-b">
+    <p>A glimpse into my lab work, experiments, behind-the-scenes moments, and memories captured during research!!</p>
+    <h3 class="tales-sub">IISER Bhopal</h3>
+    <ul class="tales">
+      <li id="tale-tokyo"><figure class="tale" data-gallery="tokyo" data-caption="Royal Academy of Engineering Frontiers · Tokyo · Feb 2026">
+          <a href="assets/img/tales/tokyo/01.jpg"><img src="assets/img/tales/tokyo/01-t.jpg" width="480" height="640" loading="lazy" alt="Royal Academy of Engineering Frontiers, photo 1 of 11"></a>
+          <figcaption><b>Royal Academy of Engineering Frontiers</b><span>Tokyo · Feb 2026 · 11 photos</span></figcaption>
+          <div hidden>
+            <a href="assets/img/tales/tokyo/02.jpg" data-alt="Royal Academy of Engineering Frontiers, photo 2 of 11"></a>
+            <a href="assets/img/tales/tokyo/03.jpg" data-alt="Royal Academy of Engineering Frontiers, photo 3 of 11"></a>
+            <a href="assets/img/tales/tokyo/04.jpg" data-alt="Royal Academy of Engineering Frontiers, photo 4 of 11"></a>
+            <a href="assets/img/tales/tokyo/05.jpg" data-alt="Royal Academy of Engineering Frontiers, photo 5 of 11"></a>
+            <a href="assets/img/tales/tokyo/06.jpg" data-alt="Royal Academy of Engineering Frontiers, photo 6 of 11"></a>
+            <a href="assets/img/tales/tokyo/07.jpg" data-alt="Royal Academy of Engineering Frontiers, photo 7 of 11"></a>
+            <a href="assets/img/tales/tokyo/08.jpg" data-alt="Royal Academy of Engineering Frontiers, photo 8 of 11"></a>
+            <a href="assets/img/tales/tokyo/09.jpg" data-alt="Royal Academy of Engineering Frontiers, photo 9 of 11"></a>
+            <a href="assets/img/tales/tokyo/10.jpg" data-alt="Royal Academy of Engineering Frontiers, photo 10 of 11"></a>
+            <a href="assets/img/tales/tokyo/11.jpg" data-alt="Royal Academy of Engineering Frontiers, photo 11 of 11"></a>
+          </div>
+        </figure></li>
+      <li id="tale-igarss"><figure class="tale" data-gallery="igarss" data-caption="IEEE IGARSS 2025 · Brisbane · Aug 2025">
+          <a href="assets/img/tales/igarss/01.jpg"><img src="assets/img/tales/igarss/01-t.jpg" width="480" height="640" loading="lazy" alt="IEEE IGARSS 2025, photo 1 of 6"></a>
+          <figcaption><b>IEEE IGARSS 2025</b><span>Brisbane · Aug 2025 · 6 photos</span></figcaption>
+          <div hidden>
+            <a href="assets/img/tales/igarss/02.jpg" data-alt="IEEE IGARSS 2025, photo 2 of 6"></a>
+            <a href="assets/img/tales/igarss/03.jpg" data-alt="IEEE IGARSS 2025, photo 3 of 6"></a>
+            <a href="assets/img/tales/igarss/04.jpg" data-alt="IEEE IGARSS 2025, photo 4 of 6"></a>
+            <a href="assets/img/tales/igarss/05.jpg" data-alt="IEEE IGARSS 2025, photo 5 of 6"></a>
+            <a href="assets/img/tales/igarss/06.jpg" data-alt="IEEE IGARSS 2025, photo 6 of 6"></a>
+          </div>
+        </figure></li>
+      <li id="tale-pune"><figure class="tale" data-gallery="pune" data-caption="IISER Pune, seed funding · Pune · Apr 2025">
+          <a href="assets/img/tales/pune/01.jpg"><img src="assets/img/tales/pune/01-t.jpg" width="640" height="426" loading="lazy" alt="IISER Pune, seed funding, photo 1 of 13"></a>
+          <figcaption><b>IISER Pune, seed funding</b><span>Pune · Apr 2025 · 13 photos</span></figcaption>
+          <div hidden>
+            <a href="assets/img/tales/pune/02.jpg" data-alt="IISER Pune, seed funding, photo 2 of 13"></a>
+            <a href="assets/img/tales/pune/03.jpg" data-alt="IISER Pune, seed funding, photo 3 of 13"></a>
+            <a href="assets/img/tales/pune/04.jpg" data-alt="IISER Pune, seed funding, photo 4 of 13"></a>
+            <a href="assets/img/tales/pune/05.jpg" data-alt="IISER Pune, seed funding, photo 5 of 13"></a>
+            <a href="assets/img/tales/pune/06.jpg" data-alt="IISER Pune, seed funding, photo 6 of 13"></a>
+            <a href="assets/img/tales/pune/07.jpg" data-alt="IISER Pune, seed funding, photo 7 of 13"></a>
+            <a href="assets/img/tales/pune/08.jpg" data-alt="IISER Pune, seed funding, photo 8 of 13"></a>
+            <a href="assets/img/tales/pune/09.jpg" data-alt="IISER Pune, seed funding, photo 9 of 13"></a>
+            <a href="assets/img/tales/pune/10.jpg" data-alt="IISER Pune, seed funding, photo 10 of 13"></a>
+            <a href="assets/img/tales/pune/11.jpg" data-alt="IISER Pune, seed funding, photo 11 of 13"></a>
+            <a href="assets/img/tales/pune/12.jpg" data-alt="IISER Pune, seed funding, photo 12 of 13"></a>
+            <a href="assets/img/tales/pune/13.jpg" data-alt="IISER Pune, seed funding, photo 13 of 13"></a>
+          </div>
+        </figure></li>
+      <li id="tale-isf"><figure class="tale" data-gallery="isf" data-caption="India Science Festival · Pune · Jan 2025">
+          <a href="assets/img/tales/isf/01.jpg"><img src="assets/img/tales/isf/01-t.jpg" width="640" height="360" loading="lazy" alt="India Science Festival, photo 1 of 3"></a>
+          <figcaption><b>India Science Festival</b><span>Pune · Jan 2025 · 3 photos</span></figcaption>
+          <div hidden>
+            <a href="assets/img/tales/isf/02.jpg" data-alt="India Science Festival, photo 2 of 3"></a>
+            <a href="assets/img/tales/isf/03.jpg" data-alt="India Science Festival, photo 3 of 3"></a>
+          </div>
+        </figure></li>
+      <li id="tale-sig"><figure class="tale" data-gallery="sig" data-caption="Student Innovation Grant · IISER Bhopal · Jan 2025">
+          <a href="assets/img/tales/sig/01.jpg"><img src="assets/img/tales/sig/01-t.jpg" width="640" height="426" loading="lazy" alt="Student Innovation Grant, photo 1 of 2"></a>
+          <figcaption><b>Student Innovation Grant</b><span>IISER Bhopal · Jan 2025 · 2 photos</span></figcaption>
+          <div hidden>
+            <a href="assets/img/tales/sig/02.jpg" data-alt="Student Innovation Grant, photo 2 of 2"></a>
+          </div>
+        </figure></li>
+      <li id="tale-hackathon"><figure class="tale" data-gallery="hackathon" data-caption="GeoSpatial Hackathon · Hyderabad · Sep 2024">
+          <a href="assets/img/tales/hackathon/01.jpg"><img src="assets/img/tales/hackathon/01-t.jpg" width="640" height="426" loading="lazy" alt="GeoSpatial Hackathon, photo 1 of 6"></a>
+          <figcaption><b>GeoSpatial Hackathon</b><span>Hyderabad · Sep 2024 · 6 photos</span></figcaption>
+          <div hidden>
+            <a href="assets/img/tales/hackathon/02.jpg" data-alt="GeoSpatial Hackathon, photo 2 of 6"></a>
+            <a href="assets/img/tales/hackathon/03.jpg" data-alt="GeoSpatial Hackathon, photo 3 of 6"></a>
+            <a href="assets/img/tales/hackathon/04.jpg" data-alt="GeoSpatial Hackathon, photo 4 of 6"></a>
+            <a href="assets/img/tales/hackathon/05.jpg" data-alt="GeoSpatial Hackathon, photo 5 of 6"></a>
+            <a href="assets/img/tales/hackathon/06.jpg" data-alt="GeoSpatial Hackathon, photo 6 of 6"></a>
+          </div>
+        </figure></li>
+      <li id="tale-field"><figure class="tale" data-gallery="field" data-caption="Field visit">
+          <a href="assets/img/tales/field/01.jpg"><img src="assets/img/tales/field/01-t.jpg" width="640" height="465" loading="lazy" alt="Field visit, photo 1 of 4"></a>
+          <figcaption><b>Field visit</b><span>4 photos</span></figcaption>
+          <div hidden>
+            <a href="assets/img/tales/field/02.jpg" data-alt="Field visit, photo 2 of 4"></a>
+            <a href="assets/img/tales/field/03.jpg" data-alt="Field visit, photo 3 of 4"></a>
+            <a href="assets/img/tales/field/04.jpg" data-alt="Field visit, photo 4 of 4"></a>
+          </div>
+        </figure></li>
+      <li id="tale-labvisit"><figure class="tale" data-gallery="labvisit" data-caption="Lab visit">
+          <a href="assets/img/tales/labvisit/01.jpg"><img src="assets/img/tales/labvisit/01-t.jpg" width="640" height="480" loading="lazy" alt="Lab visit, photo 1 of 3"></a>
+          <figcaption><b>Lab visit</b><span>3 photos</span></figcaption>
+          <div hidden>
+            <a href="assets/img/tales/labvisit/02.jpg" data-alt="Lab visit, photo 2 of 3"></a>
+            <a href="assets/img/tales/labvisit/03.jpg" data-alt="Lab visit, photo 3 of 3"></a>
+          </div>
+        </figure></li>
+      <li id="tale-outing"><figure class="tale" data-gallery="outing" data-caption="Lab outing">
+          <a href="assets/img/tales/outing/01.jpg"><img src="assets/img/tales/outing/01-t.jpg" width="640" height="425" loading="lazy" alt="Lab outing, photo 1 of 9"></a>
+          <figcaption><b>Lab outing</b><span>9 photos</span></figcaption>
+          <div hidden>
+            <a href="assets/img/tales/outing/02.jpg" data-alt="Lab outing, photo 2 of 9"></a>
+            <a href="assets/img/tales/outing/03.jpg" data-alt="Lab outing, photo 3 of 9"></a>
+            <a href="assets/img/tales/outing/04.jpg" data-alt="Lab outing, photo 4 of 9"></a>
+            <a href="assets/img/tales/outing/05.jpg" data-alt="Lab outing, photo 5 of 9"></a>
+            <a href="assets/img/tales/outing/06.jpg" data-alt="Lab outing, photo 6 of 9"></a>
+            <a href="assets/img/tales/outing/07.jpg" data-alt="Lab outing, photo 7 of 9"></a>
+            <a href="assets/img/tales/outing/08.jpg" data-alt="Lab outing, photo 8 of 9"></a>
+            <a href="assets/img/tales/outing/09.jpg" data-alt="Lab outing, photo 9 of 9"></a>
+          </div>
+        </figure></li>
+    </ul>
+    <h3 class="tales-sub">Before the PhD</h3>
+    <ul class="tales">
+      <li><figure class="tale" data-gallery="aau" data-caption="AAU Lab · Anand Agricultural University · 2018–2020">
+          <a href="assets/img/tales/aau/01.jpg"><img src="assets/img/tales/aau/01-t.jpg" width="640" height="360" loading="lazy" alt="AAU Lab, photo 1 of 12"></a>
+          <figcaption><b>AAU Lab</b><span>Anand Agricultural University · 2018–2020 · 12 photos</span></figcaption>
+          <div hidden>
+            <a href="assets/img/tales/aau/02.jpg" data-alt="AAU Lab, photo 2 of 12"></a>
+            <a href="assets/img/tales/aau/03.jpg" data-alt="AAU Lab, photo 3 of 12"></a>
+            <a href="assets/img/tales/aau/04.jpg" data-alt="AAU Lab, photo 4 of 12"></a>
+            <a href="assets/img/tales/aau/05.jpg" data-alt="AAU Lab, photo 5 of 12"></a>
+            <a href="assets/img/tales/aau/06.jpg" data-alt="AAU Lab, photo 6 of 12"></a>
+            <a href="assets/img/tales/aau/07.jpg" data-alt="AAU Lab, photo 7 of 12"></a>
+            <a href="assets/img/tales/aau/08.jpg" data-alt="AAU Lab, photo 8 of 12"></a>
+            <a href="assets/img/tales/aau/09.jpg" data-alt="AAU Lab, photo 9 of 12"></a>
+            <a href="assets/img/tales/aau/10.jpg" data-alt="AAU Lab, photo 10 of 12"></a>
+            <a href="assets/img/tales/aau/11.jpg" data-alt="AAU Lab, photo 11 of 12"></a>
+            <a href="assets/img/tales/aau/12.jpg" data-alt="AAU Lab, photo 12 of 12"></a>
+          </div>
+        </figure></li>
+    </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="photography">
+    <div class="sec-h"><h2 id="photography">Photography</h2><p class="sub">five journeys</p></div>
+    <div class="sec-b">
+    <div class="trips">
+      <p class="trips-intro">Photographs from five journeys, one stop each. Pick a stop, then step through; at the last photograph the line carries on to the next journey.</p>
+      <ol class="trip-stops" hidden>
+        <li><button type="button" data-t="0" aria-pressed="true"><i></i><b>Rajasthan</b><small>6 photos</small></button></li>
+        <li><button type="button" data-t="1" aria-pressed="false"><i></i><b>Punjab</b><small>3 photos</small></button></li>
+        <li><button type="button" data-t="2" aria-pressed="false"><i></i><b>Uttar Pradesh</b><small>4 photos</small></button></li>
+        <li><button type="button" data-t="3" aria-pressed="false"><i></i><b>West Bengal &amp; Odisha</b><small>4 photos</small></button></li>
+        <li><button type="button" data-t="4" aria-pressed="false"><i></i><b>Gujarat</b><small>6 photos</small></button></li>
+      </ol>
+      <figure class="trip-view" hidden>
+        <div class="trip-frame" tabindex="0" aria-label="Photograph viewer: use the arrow keys">
+          <img alt="" decoding="async" loading="lazy">
+          <button type="button" class="trip-prev" aria-label="Previous photograph">&lsaquo;</button>
+          <button type="button" class="trip-next" aria-label="Next photograph">&rsaquo;</button>
+        </div>
+        <figcaption><p class="trip-line"></p><p class="trip-meta"><span class="trip-n" aria-live="polite"></span> <span class="trip-alt"></span> <button type="button" class="textlink trip-big">View large</button></p></figcaption>
+      </figure>
+      <div class="trip-sets">
+        <div class="trip-set" data-gallery="trip-rajasthan" data-caption="Rajasthan" data-line="Sandstone, a camel on the sand, a blue lane, a horse cart under arches."><h3>Rajasthan</h3>
+          <a href="assets/img/photos/rajasthan/01.jpg" data-thumb="assets/img/photos/rajasthan/01-t.jpg" data-alt="A carved sandstone haveli above a crowd">A carved sandstone haveli above a crowd</a>
+          <a href="assets/img/photos/rajasthan/02.jpg" data-thumb="assets/img/photos/rajasthan/02-t.jpg" data-alt="Someone taking a photograph on a jetty, a white pavilion behind">Someone taking a photograph on a jetty, a white pavilion behind</a>
+          <a href="assets/img/photos/rajasthan/03.jpg" data-thumb="assets/img/photos/rajasthan/03-t.jpg" data-alt="A camel, close up, on the sand">A camel, close up, on the sand</a>
+          <a href="assets/img/photos/rajasthan/04.jpg" data-thumb="assets/img/photos/rajasthan/04-t.jpg" data-alt="A blue-washed lane with a potted plant">A blue-washed lane with a potted plant</a>
+          <a href="assets/img/photos/rajasthan/05.jpg" data-thumb="assets/img/photos/rajasthan/05-t.jpg" data-alt="A horse cart under sandstone arches">A horse cart under sandstone arches</a>
+          <a href="assets/img/photos/rajasthan/06.jpg" data-thumb="assets/img/photos/rajasthan/06-t.jpg" data-alt="A red sandstone building with green shutters">A red sandstone building with green shutters</a>
+        </div>
+        <div class="trip-set" data-gallery="trip-punjab" data-caption="Punjab" data-line="Red brick round a courtyard, the Golden Temple across the water, a red gateway."><h3>Punjab</h3>
+          <a href="assets/img/photos/punjab/01.jpg" data-thumb="assets/img/photos/punjab/01-t.jpg" data-alt="Red brick buildings round a courtyard under a wide sky">Red brick buildings round a courtyard under a wide sky</a>
+          <a href="assets/img/photos/punjab/02.jpg" data-thumb="assets/img/photos/punjab/02-t.jpg" data-alt="The Golden Temple across the water">The Golden Temple across the water</a>
+          <a href="assets/img/photos/punjab/03.jpg" data-thumb="assets/img/photos/punjab/03-t.jpg" data-alt="A red gateway at the end of a street">A red gateway at the end of a street</a>
+        </div>
+        <div class="trip-set" data-gallery="trip-up" data-caption="Uttar Pradesh" data-line="The evening aarti on the ghats, and clay lamps among marigolds."><h3>Uttar Pradesh</h3>
+          <a href="assets/img/photos/up/01.jpg" data-thumb="assets/img/photos/up/01-t.jpg" data-alt="An evening aarti on the ghats, in black and white">An evening aarti on the ghats, in black and white</a>
+          <a href="assets/img/photos/up/02.jpg" data-thumb="assets/img/photos/up/02-t.jpg" data-alt="A priest raising a lamp during the aarti">A priest raising a lamp during the aarti</a>
+          <a href="assets/img/photos/up/03.jpg" data-thumb="assets/img/photos/up/03-t.jpg" data-alt="A brightly lit statue at night">A brightly lit statue at night</a>
+          <a href="assets/img/photos/up/04.jpg" data-thumb="assets/img/photos/up/04-t.jpg" data-alt="Clay lamps among marigolds">Clay lamps among marigolds</a>
+        </div>
+        <div class="trip-set" data-gallery="trip-wbo" data-caption="West Bengal &amp; Odisha" data-line="Boats on a wide river, a yellow taxi on Howrah Bridge, a stone temple."><h3>West Bengal &amp; Odisha</h3>
+          <a href="assets/img/photos/wbo/01.jpg" data-thumb="assets/img/photos/wbo/01-t.jpg" data-alt="Boats on a wide river under a pale sky">Boats on a wide river under a pale sky</a>
+          <a href="assets/img/photos/wbo/02.jpg" data-thumb="assets/img/photos/wbo/02-t.jpg" data-alt="A woman in red walking through a stone temple, in black and white">A woman in red walking through a stone temple, in black and white</a>
+          <a href="assets/img/photos/wbo/03.jpg" data-thumb="assets/img/photos/wbo/03-t.jpg" data-alt="Howrah Bridge with a yellow taxi">Howrah Bridge with a yellow taxi</a>
+          <a href="assets/img/photos/wbo/04.jpg" data-thumb="assets/img/photos/wbo/04-t.jpg" data-alt="A ferry on open water">A ferry on open water</a>
+        </div>
+        <div class="trip-set" data-gallery="trip-gujarat" data-caption="Gujarat" data-line="A small train, a carved red doorway, stone lattice windows."><h3>Gujarat</h3>
+          <a href="assets/img/photos/gujarat/01.jpg" data-thumb="assets/img/photos/gujarat/01-t.jpg" data-alt="A roadside shelter, in black and white">A roadside shelter, in black and white</a>
+          <a href="assets/img/photos/gujarat/02.jpg" data-thumb="assets/img/photos/gujarat/02-t.jpg" data-alt="A small train, framed in black">A small train, framed in black</a>
+          <a href="assets/img/photos/gujarat/03.jpg" data-thumb="assets/img/photos/gujarat/03-t.jpg" data-alt="A carved doorway painted red">A carved doorway painted red</a>
+          <a href="assets/img/photos/gujarat/04.jpg" data-thumb="assets/img/photos/gujarat/04-t.jpg" data-alt="A train seen from a carriage window">A train seen from a carriage window</a>
+          <a href="assets/img/photos/gujarat/05.jpg" data-thumb="assets/img/photos/gujarat/05-t.jpg" data-alt="A church behind flowering plants">A church behind flowering plants</a>
+          <a href="assets/img/photos/gujarat/06.jpg" data-thumb="assets/img/photos/gujarat/06-t.jpg" data-alt="Arched stone windows with a lattice, looking out on trees">Arched stone windows with a lattice, looking out on trees</a>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+  </div>
+  <nav class="pager" aria-label="Back to the start"><a href="./">Back to the start <span aria-hidden="true">&uarr;</span></a></nav>
+  </main>
+
+  <footer class="foot">
+    <p>Write to me at <a href="mailto:prachi23@iiserb.ac.in">prachi23@iiserb.ac.in</a>.</p>
+    <p>Street photographs are frames from my own day-and-night route surveys of Bhopal (2024); faces and number plates are blurred.</p>
+    <p>&copy; 2026 Prachi Chachondhia. Last updated December 2026.</p>
+  </footer>
+</div>
+
+<dialog id="lightbox" aria-label="Photo viewer">
+  <div class="lb-stage">
+    <img alt="">
+    <p class="lb-cap"></p>
+  </div>
+  <button type="button" class="lb-btn lb-prev" aria-label="Previous photo">&#8249;</button>
+  <button type="button" class="lb-btn lb-next" aria-label="Next photo">&#8250;</button>
+  <button type="button" class="lb-btn lb-close" aria-label="Close">&times;</button>
+</dialog>
+</body>
+</html>

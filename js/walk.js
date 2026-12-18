@@ -291,7 +291,7 @@ function result() {
     : `The shortcut saved about ${Math.max(1, mins(o.total) - mins(c.total))} minutes. By day its lanes have people and open doors, so the minutes are easy to take.</p>`;
   html += `<p class="w-roads">${tally(c)}</p>`;
   if (c.names.length) html += `<p class="w-roads">Along ${c.names.slice(0, 4).map(esc).join(', ')}.</p>`;
-  html += (night ? '<p class="w-q">Whether a few minutes are worth a busier road is a choice many women weigh every night. In my research, what makes a street feel safe changes with the hour: after dark it is mostly the light and who else is around. <a href="#startup">Netrica.AI</a> is building routes on this, street by street.</p>'
+  html += (night ? '<p class="w-q">Whether a few minutes are worth a busier road is a choice many women weigh every night. In my research, what makes a street feel safe changes with the hour: after dark it is mostly the light and who else is around. <a href="research.html#startup">Netrica.AI</a> is building routes on this, street by street.</p>'
     : '<p class="w-q">In my research, what makes a street feel safe changes with the hour: by day the street itself and the traffic count for more; after dark, the light and who else is around. Walk the same streets at night to see the difference.</p>') +
     '<p class="w-more">' + (R.same ? '' : '<button type="button" class="w-btn" data-x="other">Walk the other way</button>') +
     `<button type="button" class="w-btn" data-x="flip">${night ? 'Walk it by day' : 'Walk it at night'}</button><button type="button" class="w-btn" data-x="reset">Another walk</button></p>`;

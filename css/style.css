@@ -462,3 +462,12 @@ body { overflow-x: clip; }
     .rs-when, .rs-where, .rs-pins, .rs-txt { grid-column: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .river.flowing .river-water .flow { animation: none; } }
+
+/* ---------- several pages: a page title under the menu, and a link on to the next page ---------- */
+.page-head { margin: 44px 0 0; }
+.page-head h1 { font-family: "Courier Prime", "Courier New", Courier, monospace; font-weight: 700; }
+.page-head p { margin: 8px 0 0; color: var(--dim); }
+.page-head + .secs { margin-top: 34px; }
+.pager { margin: 8px 0 0; padding-top: 22px; border-top: 1px solid var(--rule); text-align: right; }
+.pager a { font: 700 1.05em/1.4 "Courier Prime", "Courier New", Courier, monospace; text-decoration: none; }
+.pager a:hover { text-decoration: underline; }
