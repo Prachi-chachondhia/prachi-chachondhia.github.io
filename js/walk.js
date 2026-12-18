@@ -467,7 +467,7 @@ function layer(colours, withGround) {
 }
 function fitScale(b) { return Math.min((cw - 32) / (b[2] - b[0] || 1), (ch - 32) / (b[3] - b[1] || 1)); }
 function fit(b) {   // room above the route for her and what she says
-  const pad = 36, top = b === full ? pad : 108, s = Math.min(fitScale(full) * 6, Math.min((cw - 2 * pad) / (b[2] - b[0] || 1), (ch - pad - top) / (b[3] - b[1] || 1)));
+  const pad = 36, top = b === full ? 60 : 132, s = Math.min(fitScale(full) * 6, Math.min((cw - 2 * pad) / (b[2] - b[0] || 1), (ch - pad - top) / (b[3] - b[1] || 1)));
   return { s, ox: cw / 2 - s * (b[0] + b[2]) / 2, oy: top + (ch - pad - top) / 2 - s * (b[1] + b[3]) / 2 };
 }
 let target = null;
@@ -760,20 +760,32 @@ function woman(x, y, moving, now) {   // her: larger than the people on the stre
   ctx.beginPath(); ctx.arc(hx, hy, 4.4, 0, 7); ctx.lineWidth = .8; ctx.strokeStyle = 'rgba(255,240,220,.55)'; ctx.stroke();
   ctx.restore();
 }
+function spot(x, y, w, h) {   // where her cloud goes: above her head, clear of the clock, the night/day switch and the mood face
+  const ov = reserved(), head = y - 50, near = l => Math.abs(l + w / 2 - x) < w / 2 + 40;
+  const free = (l, t) => t >= 4 && t + h <= ch - 4 && !ov.some(o => l < o[2] && l + w > o[0] && t < o[3] && t + h + 16 > o[1]);
+  const left = Math.max(4, Math.min(cw - w - 4, x - w / 2)), top = y - 68 - h;
+  if (free(left, top)) return { left, top };
+  const low = Math.max(4, ...ov.map(o => o[3] + 4));                       // just under the bar, if there is room above her head
+  if (low + h + 10 <= head && free(left, low)) return { left, top: low };
+  for (const o of ov) for (const l of [o[0] - w - 6, o[2] + 6])           // beside what is in the way
+    if (l >= 4 && l + w <= cw - 4 && near(l) && free(l, Math.max(4, top))) return { left: l, top: Math.max(4, top) };
+  return { left, top: Math.min(ch - h - 4, y + 24), up: true };          // under her feet
+}
 function talk(x, y, now) {   // what she thinks, in a cloud above her head: first she thinks (dots), then the words
   if (!bubble) return;
   const age = now - bubble.t;
   ctx.save(); ctx.font = 'italic 14px Georgia, serif';
-  const cloud = (left, top, w, h) => {
+  const cloud = (b, w, h) => {
+    const { left, top, up } = b, tx = Math.max(left + 12, Math.min(left + w - 12, x + 7 * dir));
     ctx.fillStyle = 'rgba(250,246,238,.97)'; ctx.strokeStyle = 'rgba(40,36,30,.35)'; ctx.lineWidth = 1;
     ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(left, top, w, h, 14); else ctx.rect(left, top, w, h); ctx.fill(); ctx.stroke();
-    [[Math.max(left + 12, Math.min(left + w - 12, x + 7 * dir)), top + h + 7, 3.6], [x + 3 * dir, top + h + 14, 2.3]].forEach(([cx, cy, r]) => {
+    (up ? [[tx, top - 7, 3.6], [x + 3 * dir, top - 14, 2.3]] : [[tx, top + h + 7, 3.6], [x + 3 * dir, Math.min(top + h + 14, y - 46), 2.3]]).forEach(([cx, cy, r]) => {
       ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill(); ctx.stroke(); });
   };
   if (bubble.dots && age < DOTS) {
-    const w = 50, h = 28, left = Math.max(4, Math.min(cw - w - 4, x - w / 2)), top = Math.max(4, y - 68 - h);
-    ctx.globalAlpha = Math.min(1, age / 120); cloud(left, top, w, h);
-    for (let i = 0; i < 3; i++) { ctx.globalAlpha = .35 + .65 * Math.max(0, Math.sin(age / 110 - i * .9)); ctx.beginPath(); ctx.arc(left + 15 + i * 10, top + h / 2, 2.6, 0, 7); ctx.fillStyle = '#5c574f'; ctx.fill(); }
+    const w = 50, h = 28, b = spot(x, y, w, h);
+    ctx.globalAlpha = Math.min(1, age / 120); cloud(b, w, h);
+    for (let i = 0; i < 3; i++) { ctx.globalAlpha = .35 + .65 * Math.max(0, Math.sin(age / 110 - i * .9)); ctx.beginPath(); ctx.arc(b.left + 15 + i * 10, b.top + h / 2, 2.6, 0, 7); ctx.fillStyle = '#5c574f'; ctx.fill(); }
     ctx.restore(); return;
   }
   const a2 = bubble.dots ? age - DOTS : age, alpha = bubble.stay ? 1 : Math.max(0, Math.min(1, a2 / 150, (3400 - a2) / 500));
@@ -782,10 +794,9 @@ function talk(x, y, now) {   // what she thinks, in a cloud above her head: firs
   const maxW = Math.min(240, cw - 28), lines = [''];
   bubble.text.split(' ').forEach(w => { const t = lines[lines.length - 1] ? lines[lines.length - 1] + ' ' + w : w;
     if (ctx.measureText(t).width > maxW && lines[lines.length - 1]) lines.push(w); else lines[lines.length - 1] = t; });
-  const w = Math.max(...lines.map(l => ctx.measureText(l).width)) + 22, h = lines.length * 18 + 12;
-  const left = Math.max(4, Math.min(cw - w - 4, x - w / 2)), top = Math.max(4, y - 68 - h);
-  cloud(left, top, w, h);
-  ctx.fillStyle = '#1d1c1a'; ctx.textBaseline = 'alphabetic'; lines.forEach((l, k) => ctx.fillText(l, left + 11, top + 20 + k * 18));
+  const w = Math.max(...lines.map(l => ctx.measureText(l).width)) + 22, h = lines.length * 18 + 12, b = spot(x, y, w, h);
+  cloud(b, w, h);
+  ctx.fillStyle = '#1d1c1a'; ctx.textBaseline = 'alphabetic'; lines.forEach((l, k) => ctx.fillText(l, b.left + 11, b.top + 20 + k * 18));
   ctx.restore();
 }
 function confetti(now) {   // she is home
