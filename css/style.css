@@ -259,6 +259,9 @@ body { overflow-x: clip; }
 .feature .p { color: var(--dim); font-size: .95em; }
 .feature .go { margin-top: auto; color: var(--link); }
 .feature:hover .h3 { color: var(--link); }
+.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.feature.plan { display: block; }
+.feature.plan:hover .h3 { color: inherit; }
 .soon { margin: 14px 0 0; color: var(--dim); font-size: .92em; }
 
 /* startup */
@@ -317,7 +320,7 @@ body { overflow-x: clip; }
     .sec { grid-template-columns: minmax(0, 1fr); padding: 30px 0 34px; }
     .sec-h { position: static; margin-bottom: 18px; }
     .secs { margin-top: 28px; }
-    .feature, .startup { grid-template-columns: minmax(0, 1fr); }
+    .feature, .startup, .plans { grid-template-columns: minmax(0, 1fr); }
     .startup .su-img { max-width: 360px; }
 }
 @media (max-width: 560px) {

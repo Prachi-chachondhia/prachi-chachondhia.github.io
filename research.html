@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://prachi-chachondhia.github.io/assets/img/street/market-night.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <!-- Raise v after changing the stylesheet or a script, so browsers fetch the new copy. -->
-<link rel="stylesheet" href="css/style.css?v=20">
+<link rel="stylesheet" href="css/style.css?v=21">
 <script>
   document.documentElement.className = 'js';
   /* The page keeps Bhopal time: night from sunset to sunrise in Bhopal (23.26 N, 77.41 E, IST),
@@ -33,9 +33,9 @@
     if (t === 'dark' || (t !== 'light' && window.BHOPAL().night)) document.documentElement.setAttribute('data-theme', 'dark');
   } catch (e) { if (window.BHOPAL().night) document.documentElement.setAttribute('data-theme', 'dark'); }
 </script>
-<script src="js/site.js?v=20" defer></script>
-<script src="js/route.js?v=20" defer></script>
-<script src="js/street.js?v=20" defer></script>
+<script src="js/site.js?v=21" defer></script>
+<script src="js/route.js?v=21" defer></script>
+<script src="js/street.js?v=21" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -107,6 +107,14 @@
         <span class="p">One searchable map of what is already known about Bhopal&rsquo;s streets and neighbourhoods: land cover, roads, water, green space, transit stops and public facilities across a 1,387 km&sup2; study area, each layer with its source and date. Search for a place and see what the map knows about it.</span>
         <span class="go">Open the Atlas &rarr;</span></span>
     </a>
+    <div class="plans">
+      <div class="feature plan"><span class="body"><span class="badge">In preparation</span>
+        <span class="h3">Testing street changes before they are built</span>
+        <span class="p">What would a planned change do to a street? A pilot study that estimates the effect from street photos and maps, before construction.</span></span></div>
+      <div class="feature plan"><span class="body"><span class="badge">In preparation</span>
+        <span class="h3">Seasons and real change in satellite images</span>
+        <span class="p">The same place looks different through the year. This study asks how AI models tell the seasons apart from real change on the ground.</span></span></div>
+    </div>
     <p class="soon">More projects will appear here as the papers come out.</p>
     </div>
   </section>
